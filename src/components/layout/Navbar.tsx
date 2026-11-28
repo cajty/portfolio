@@ -1,96 +1,137 @@
+'use client';
+
 import { useState } from 'react';
-import { Menu, Moon, Sun, X, Download } from 'lucide-react';
-import { NAVIGATION_ITEMS } from '../../utils/constants';
+import { Download, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { useDarkMode } from '../../hooks/useDarkMode';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const CV_URL = '/ayoub_belyamane_cv.pdf';
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { isDark, toggle } = useDarkMode();
+    const [isOpen, setIsOpen] = useState(false);
+    const { isDark, toggle } = useDarkMode();
+    const { language, setLanguage, copy } = useLanguage();
 
-  const handleDownloadCV = () => {
-    const cvUrl = '/belyamaneAyoub_Java_Angular.pdf';
-    window.open(cvUrl, '_blank');
-  };
+    const navItems = [
+        { label: copy.nav.about, href: '#about' },
+        { label: copy.nav.skills, href: '#skills' },
+        { label: copy.nav.projects, href: '#projects' },
+        { label: copy.nav.experience, href: '#experience' },
+        { label: copy.nav.contact, href: '#contact' },
+    ];
 
-  return (
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm dark:bg-neutral-900/80">
-        <div className="container mx-auto px-4">
-          <div className="flex h-16 items-center justify-between">
-            <div className="flex items-center">
-              <a href="#" className="text-xl font-bold text-primary-600 dark:text-primary-400">
-                B-Ayoub
-              </a>
-            </div>
+    const toggleLanguage = () => setLanguage(language === 'en' ? 'fr' : 'en');
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-center space-x-8">
-                {NAVIGATION_ITEMS.map((item) => (
-                    <a
-                        key={item.href}
-                        href={item.href}
-                        className="text-sm font-medium text-neutral-600 hover:text-primary-600 dark:text-neutral-300 dark:hover:text-primary-400"
-                    >
-                      {item.label}
-                    </a>
-                ))}
-                <button
-                    onClick={handleDownloadCV}
-                    className="flex items-center space-x-2 rounded-full bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600"
-                >
-                  <Download size={16} />
-                  <span>Download CV</span>
-                </button>
-                <button
-                    onClick={toggle}
-                    className="rounded-full p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                >
-                  {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
-              </div>
-            </div>
+    return (
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm dark:bg-neutral-900/80">
+            <div className="container mx-auto px-4">
+                <div className="flex h-16 items-center justify-between">
+                    <div className="flex items-center">
+                        <a
+                            href="#"
+                            aria-label={copy.nav.home}
+                            className="text-xl font-bold text-primary-600 dark:text-primary-400"
+                        >
+                            cajty
+                        </a>
+                    </div>
 
-            {/* Mobile menu button */}
-            <div className="flex md:hidden">
-              <button
-                  onClick={() => setIsOpen(!isOpen)}
-                  className="inline-flex items-center justify-center rounded-md p-2"
-              >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
-          </div>
+                    {/* Desktop Navigation */}
+                    <div className="hidden lg:block">
+                        <div className="ml-10 flex items-center space-x-6">
+                            {navItems.map((item) => (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    className="text-sm font-medium text-neutral-600 hover:text-primary-600 dark:text-neutral-300 dark:hover:text-primary-400"
+                                >
+                                    {item.label}
+                                </a>
+                            ))}
+                            <a
+                                href={CV_URL}
+                                download
+                                className="flex items-center space-x-2 rounded-full bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600"
+                            >
+                                <Download size={16} aria-hidden="true" />
+                                <span>{copy.nav.downloadCv}</span>
+                            </a>
+                            <button
+                                onClick={toggleLanguage}
+                                aria-label={copy.nav.switchLanguage}
+                                className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                            >
+                                <Languages size={18} aria-hidden="true" />
+                                <span>{language === 'en' ? 'FR' : 'EN'}</span>
+                            </button>
+                            <button
+                                onClick={toggle}
+                                aria-label={copy.nav.toggleTheme}
+                                className="rounded-full p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                            >
+                                {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+                            </button>
+                        </div>
+                    </div>
 
-          {/* Mobile Navigation */}
-          {isOpen && (
-              <div className="md:hidden">
-                <div className="space-y-1 px-2 pb-3 pt-2">
-                  {NAVIGATION_ITEMS.map((item) => (
-                      <a
-                          key={item.href}
-                          href={item.href}
-                          className="block rounded-md px-3 py-2 text-base font-medium text-neutral-600 hover:bg-neutral-100 hover:text-primary-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-primary-400"
-                      >
-                        {item.label}
-                      </a>
-                  ))}
-                  <button
-                      onClick={handleDownloadCV}
-                      className="flex w-full items-center space-x-2 rounded-md px-3 py-2 text-base font-medium text-primary-600 hover:bg-neutral-100 dark:text-primary-400 dark:hover:bg-neutral-800"
-                  >
-                    <Download size={16}/>
-                    <span>Download CV</span>
-                  </button>
-                  <button
-                      onClick={toggle}
-                      className="rounded-full p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                  >
-                    {isDark ? <Sun size={20}/> : <Moon size={20}/>}
-                  </button>
+                    {/* Mobile menu button */}
+                    <div className="flex items-center gap-2 lg:hidden">
+                        <button
+                            onClick={toggleLanguage}
+                            aria-label={copy.nav.switchLanguage}
+                            className="flex items-center gap-1 rounded-full px-2 py-2 text-sm font-semibold text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                        >
+                            <Languages size={18} aria-hidden="true" />
+                            <span>{language === 'en' ? 'FR' : 'EN'}</span>
+                        </button>
+                        <button
+                            onClick={toggle}
+                            aria-label={copy.nav.toggleTheme}
+                            className="rounded-full p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                        >
+                            {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+                        </button>
+                        <button
+                            onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? copy.nav.closeMenu : copy.nav.openMenu}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
+                            className="inline-flex items-center justify-center rounded-md p-2"
+                        >
+                            {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+                        </button>
+                    </div>
                 </div>
-              </div>
-          )}
-        </div>
-      </nav>
-  );
+
+                {/* Mobile Navigation */}
+                {isOpen && (
+                    <div className="lg:hidden" id="mobile-menu">
+                        <div className="-mx-4 max-h-[calc(100dvh-4rem)] overflow-y-auto space-y-1 border-t border-neutral-200 bg-white px-6 pb-4 pt-2 shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
+                            {navItems.map((item) => (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="block rounded-md px-3 py-2 text-base font-medium text-neutral-600 hover:bg-neutral-100 hover:text-primary-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-primary-400"
+                                >
+                                    {item.label}
+                                </a>
+                            ))}
+                            <a
+                                href={CV_URL}
+                                download
+                                onClick={() => setIsOpen(false)}
+                                className="flex w-full items-center space-x-2 rounded-md px-3 py-2 text-base font-medium text-primary-600 hover:bg-neutral-100 dark:text-primary-400 dark:hover:bg-neutral-800"
+                            >
+                                <Download size={16} aria-hidden="true" />
+                                <span>{copy.nav.downloadCv}</span>
+                            </a>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </nav>
+    );
 }
+
+export default Navbar;

@@ -1,28 +1,10 @@
+'use client';
+
 import { Container } from '../layout/Container';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../i18n/LanguageContext';
 
-const education = [
-    {
-        degree: 'Développement Full Stack',
-        school: 'YouCode | UM6P, Youssoufia',
-        year: '2023 - Present',
-        description: 'Advanced full-stack development training focusing on Spring, Vue.js, FastAPI, and modern web technologies.',
-    },
-    {
-        degree: 'Sciences de la Matière Physique',
-        school: 'Faculté des Sciences de Rabat',
-        year: '2019 - 2021',
-        description: 'Studied physics with emphasis on analytical thinking and problem-solving methodologies.',
-    },
-    {
-        degree: 'Baccalauréat en Sciences Physiques',
-        school: 'Lycée Allal Al Fassi, Sala Al Jadida',
-        year: '2018 - 2019',
-        description: 'Foundation in physics and mathematics, developing strong analytical and technical skills.',
-    },
-] as const;
-
-function TimelineItem({ item }: { item: typeof education[number] }) {
+function TimelineItem({ item }: { item: { degree: string; school: string; year: string; description: string } }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -30,11 +12,11 @@ function TimelineItem({ item }: { item: typeof education[number] }) {
             viewport={{ once: true }}
             className="relative pl-8 pb-12 border-l border-neutral-300 dark:border-neutral-700 last:border-0"
         >
-            <div className="absolute left-0 top-0 w-3 h-3 -translate-x-1.5 rounded-full bg-blue-500 dark:bg-blue-400" />
+            <div className="absolute left-0 top-0 w-3 h-3 -translate-x-1.5 rounded-full bg-blue-500 dark:bg-blue-400" aria-hidden="true" />
             <div className="space-y-2">
-        <span className="inline-block px-3 py-1 text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-full">
-          {item.year}
-        </span>
+                <span className="inline-block px-3 py-1 text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-full">
+                    {item.year}
+                </span>
                 <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
                     {item.degree}
                 </h3>
@@ -50,13 +32,13 @@ function TimelineItem({ item }: { item: typeof education[number] }) {
 }
 
 export function Education() {
+    const { copy } = useLanguage();
+
     return (
-        <section id="education" >
+        <section id="education">
             <Container>
-
-
                 <div className="max-w-2xl">
-                    {education.map((item) => (
+                    {copy.education.items.map((item) => (
                         <TimelineItem key={item.degree} item={item} />
                     ))}
                 </div>

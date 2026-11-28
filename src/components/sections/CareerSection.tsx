@@ -1,21 +1,28 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Container } from '../layout/Container';
 import { Education } from './Education';
 import { Experiences } from './Experiences';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type Tab = 'education' | 'experiences';
 
 interface TabButtonProps {
     isActive: boolean;
     onClick: () => void;
+    controls: string;
     children: React.ReactNode;
 }
 
-const TabButton: React.FC<TabButtonProps> = ({ isActive, onClick, children }) => {
+const TabButton: React.FC<TabButtonProps> = ({ isActive, onClick, controls, children }) => {
     return (
         <button
             onClick={onClick}
-            className={`group relative py-2 text-2xl font-bold transition-all duration-300 ${
+            role="tab"
+            aria-selected={isActive}
+            aria-controls={controls}
+            className={`group relative py-2 text-xl sm:text-2xl font-bold transition-all duration-300 ${
                 isActive
                     ? 'text-neutral-900 dark:text-white'
                     : 'text-neutral-500 dark:text-neutral-400'
@@ -29,6 +36,7 @@ const TabButton: React.FC<TabButtonProps> = ({ isActive, onClick, children }) =>
             <div
                 className={`absolute bottom-0 left-0 h-0.5 bg-blue-500 transition-all duration-300
                     ${isActive ? 'w-full' : 'w-0'}`}
+                aria-hidden="true"
             />
         </button>
     );
@@ -39,26 +47,21 @@ export const CareerSection: React.FC = () => {
     const [contentHeight, setContentHeight] = useState<number>(0);
     const contentRef = useRef<HTMLDivElement>(null);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const { language, copy } = useLanguage();
 
-    // Update content height when content changes
+    // Keep the panel sized to its content across tab, language, and viewport changes
     useEffect(() => {
-        if (contentRef.current) {
-            const updateHeight = () => {
-                if (contentRef.current) {
-                    const height = contentRef.current.scrollHeight;
-                    setContentHeight(height);
-                }
-            };
+        const element = contentRef.current;
+        if (!element) return;
 
-            // Initial height update
-            updateHeight();
+        const updateHeight = () => setContentHeight(element.scrollHeight);
+        updateHeight();
 
-            // Update height after a short delay to ensure content is rendered
-            const timer = setTimeout(updateHeight, 50);
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(element);
 
-            return () => clearTimeout(timer);
-        }
-    }, [activeTab]);
+        return () => observer.disconnect();
+    }, [activeTab, language]);
 
     const handleTabChange = (tab: Tab) => {
         if (tab !== activeTab && !isTransitioning) {
@@ -69,25 +72,28 @@ export const CareerSection: React.FC = () => {
     };
 
     return (
-        <section className="relative overflow-hidden bg-gradient-to-b from-white to-neutral-50 dark:from-neutral-900 dark:to-neutral-800">
+        <section id="experience" className="relative overflow-hidden bg-gradient-to-b from-white to-neutral-50 dark:from-neutral-900 dark:to-neutral-800 py-12 sm:py-20">
             <Container>
                 <div className="relative max-w-6xl mx-auto">
                     {/* Tabs Navigation */}
                     <nav
-                        className="sticky top-0 z-10 flex gap-12 py-6 mb-8 bg-inherit border-b border-neutral-200 dark:border-neutral-700"
+                        className="relative z-10 flex gap-8 sm:gap-12 py-4 sm:py-6 mb-6 sm:mb-8 bg-white/95 border-b border-neutral-200 dark:border-neutral-700 dark:bg-neutral-900/95"
                         role="tablist"
+                        aria-label={copy.career.experiences}
                     >
                         <TabButton
                             isActive={activeTab === 'experiences'}
                             onClick={() => handleTabChange('experiences')}
+                            controls="career-panel"
                         >
-                            Experiences
+                            {copy.career.experiences}
                         </TabButton>
                         <TabButton
                             isActive={activeTab === 'education'}
                             onClick={() => handleTabChange('education')}
+                            controls="career-panel"
                         >
-                            Education
+                            {copy.career.education}
                         </TabButton>
                     </nav>
 
@@ -95,6 +101,8 @@ export const CareerSection: React.FC = () => {
                     <div
                         style={{ height: contentHeight }}
                         className="relative transition-all duration-300 ease-in-out"
+                        role="tabpanel"
+                        id="career-panel"
                     >
                         {/* Content Wrapper */}
                         <div
