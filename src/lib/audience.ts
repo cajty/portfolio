@@ -7,19 +7,18 @@ export const AUDIENCE_COOKIE = 'portfolio-view';
 export const AUDIENCE_STORAGE_KEY = 'portfolio-view';
 
 export type SectionId =
-    | 'proof'
     | 'about'
     | 'skills'
     | 'projects'
     | 'experience'
     | 'contact';
 
-export type NavSectionId = Exclude<SectionId, 'proof'>;
+export type NavSectionId = SectionId;
 
 export const SECTION_ORDER: Record<AudienceView, readonly SectionId[]> = {
-    both: ['proof', 'about', 'skills', 'projects', 'experience', 'contact'],
-    recruiter: ['proof', 'experience', 'projects', 'about', 'skills', 'contact'],
-    engineer: ['skills', 'projects', 'experience', 'about', 'proof', 'contact'],
+    both: ['about', 'skills', 'projects', 'experience', 'contact'],
+    recruiter: ['experience', 'projects', 'about', 'skills', 'contact'],
+    engineer: ['skills', 'projects', 'experience', 'about', 'contact'],
 };
 
 export const NAV_SECTION_ORDER: Record<AudienceView, readonly NavSectionId[]> = {

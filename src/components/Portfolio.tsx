@@ -10,7 +10,6 @@ import { SECTION_ORDER, type AudienceView, type SectionId } from '../lib/audienc
 import { AudienceProvider, useAudience } from './audience/AudienceProvider';
 import { AudienceDialog } from './audience/AudienceDialog';
 
-const ProofStrip = lazy(() => import('./sections/ProofStrip'));
 const About = lazy(() => import('./sections/About'));
 const Skills = lazy(() => import('./sections/Skills'));
 const Projects = lazy(() => import('./sections/Projects'));
@@ -18,7 +17,6 @@ const CareerSection = lazy(() => import('./sections/CareerSection'));
 const Contact = lazy(() => import('./sections/Contact'));
 
 const SECTION_COMPONENTS: Record<SectionId, ComponentType> = {
-    proof: ProofStrip,
     about: About,
     skills: Skills,
     projects: Projects,

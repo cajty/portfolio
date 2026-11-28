@@ -78,14 +78,6 @@ export const en = {
         ],
         photoAlt: 'Belyamane Ayoub — Full-Stack & Applied AI Engineer',
     },
-    proof: {
-        items: [
-            { value: '2+', label: 'Years of experience' },
-            { value: '98%', label: 'LLM match precision' },
-            { value: '50k+', label: 'Telemetry events / day' },
-            { value: '99.9%', label: 'Notification uptime' },
-        ],
-    },
     about: {
         title: 'About Me',
         paragraphs: [
@@ -413,14 +405,6 @@ export const fr: Copy = {
             { label: 'Données', subtext: 'PostgreSQL, Redis' },
         ],
         photoAlt: 'Belyamane Ayoub — Ingénieur Full-Stack & IA Appliquée',
-    },
-    proof: {
-        items: [
-            { value: '2+', label: "Années d'expérience" },
-            { value: '98%', label: 'Précision de matching LLM' },
-            { value: '50k+', label: 'Événements de télémétrie / jour' },
-            { value: '99.9%', label: 'Disponibilité des notifications' },
-        ],
     },
     about: {
         title: 'À propos',
