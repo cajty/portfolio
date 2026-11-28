@@ -17,6 +17,53 @@ export const en = {
     a11y: {
         skipToContent: 'Skip to content',
     },
+    audience: {
+        labels: {
+            recruiter: 'Recruiter',
+            engineer: 'Engineer',
+            both: 'Both',
+        },
+        control: {
+            changeView: 'Change audience view',
+        },
+        prompt: {
+            firstVisitTitle: 'Who is this portfolio for?',
+            firstVisitDescription:
+                'Choose the view that leads with what matters most to you. Every section stays available, and you can switch anytime from the header. Press Esc or choose “Explore both” for the balanced view.',
+            changeTitle: 'Switch view',
+            changeDescription:
+                'Same portfolio, different emphasis. All sections remain available.',
+            close: 'Keep current view',
+        },
+        options: {
+            recruiter: {
+                label: 'Recruiter',
+                description: 'Impact, experience, outcomes, and CV first.',
+            },
+            engineer: {
+                label: 'Engineer',
+                description: 'Stack, architecture, case studies, and GitHub first.',
+            },
+            both: {
+                label: 'Explore both',
+                description: 'The complete portfolio in its standard order.',
+            },
+        },
+        hero: {
+            subtitles: {
+                recruiter:
+                    'Full-stack engineer with 2 years of production impact: 98% LLM match precision, 99.9% notification uptime, and measurable latency, cost, and load-time wins.',
+                engineer:
+                    'I design deterministic LLM/ML pipelines and scalable microservices with FastAPI, Spring Boot, LangChain, and React/Next.js.',
+            },
+            viewCaseStudies: 'Explore case studies',
+        },
+        announcements: {
+            recruiter: 'Recruiter view: impact and experience are shown first.',
+            engineer: 'Engineer view: skills and case studies are shown first.',
+            both: 'Standard view: all sections in their original order.',
+        },
+    },
     hero: {
         openToWork: 'Open to Work',
         greeting: "Hello, I'm Ayoub 👋",
@@ -305,6 +352,53 @@ export const fr: Copy = {
     },
     a11y: {
         skipToContent: 'Aller au contenu',
+    },
+    audience: {
+        labels: {
+            recruiter: 'Recruteur',
+            engineer: 'Ingénieur',
+            both: 'Les deux',
+        },
+        control: {
+            changeView: "Changer de vue selon l'audience",
+        },
+        prompt: {
+            firstVisitTitle: 'À qui s’adresse ce portfolio ?',
+            firstVisitDescription:
+                'Choisissez la vue qui met en avant ce qui compte le plus pour vous. Toutes les sections restent disponibles et vous pouvez changer à tout moment depuis l’en-tête. Appuyez sur Échap ou choisissez « Explorer les deux » pour la vue équilibrée.',
+            changeTitle: 'Changer de vue',
+            changeDescription:
+                'Même portfolio, autre priorité. Toutes les sections restent disponibles.',
+            close: 'Conserver la vue actuelle',
+        },
+        options: {
+            recruiter: {
+                label: 'Recruteur',
+                description: 'Impact, expérience, résultats et CV en premier.',
+            },
+            engineer: {
+                label: 'Ingénieur',
+                description: 'Stack, architecture, études de cas et GitHub en premier.',
+            },
+            both: {
+                label: 'Explorer les deux',
+                description: 'Le portfolio complet dans son ordre habituel.',
+            },
+        },
+        hero: {
+            subtitles: {
+                recruiter:
+                    'Ingénieur full-stack avec 2 ans d’impact en production : 98 % de précision de matching LLM, 99,9 % de disponibilité des notifications et des gains mesurables de latence, de coûts et de temps de chargement.',
+                engineer:
+                    'Je conçois des pipelines LLM/ML déterministes et des microservices évolutifs avec FastAPI, Spring Boot, LangChain et React/Next.js.',
+            },
+            viewCaseStudies: 'Voir les études de cas',
+        },
+        announcements: {
+            recruiter: 'Vue recruteur : l’impact et l’expérience sont affichés en premier.',
+            engineer: 'Vue ingénieur : les compétences et les études de cas sont affichées en premier.',
+            both: 'Vue standard : toutes les sections dans leur ordre d’origine.',
+        },
     },
     hero: {
         openToWork: 'Ouvert aux opportunités',

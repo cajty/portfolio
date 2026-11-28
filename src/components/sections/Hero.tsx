@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Code, Database, Globe, Brain, Github, Linkedin, Mail, Download } from 'lucide-react';
+import { BookOpen, Code, Database, Globe, Brain, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAudience } from '../audience/AudienceProvider';
 
 const CV_URL = '/ayoub_belyamane_cv.pdf';
 
@@ -33,7 +34,10 @@ const particles = (() => {
 
 export function Hero() {
     const { copy } = useLanguage();
+    const { view } = useAudience();
     const expertiseIcons = [Globe, Code, Brain, Database];
+    const subtitle =
+        view === 'both' ? copy.hero.subtitle : copy.audience.hero.subtitles[view];
 
     const socialLinks = [
         { icon: Github, url: 'https://github.com/cajty', label: 'GitHub' },
@@ -117,7 +121,7 @@ export function Hero() {
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.4 }}
                             >
-                                {copy.hero.subtitle}
+                                {subtitle}
                             </motion.p>
                         </div>
 
@@ -147,20 +151,43 @@ export function Hero() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.55 }}
                         >
-                            <a
-                                href={CV_URL}
-                                download
-                                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
-                            >
-                                <Download size={16} aria-hidden="true" />
-                                {copy.contact.cvCta}
-                            </a>
-                            <a
-                                href="#contact"
-                                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-5 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-blue-500 hover:text-blue-600 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200 dark:hover:border-blue-400 dark:hover:text-blue-300"
-                            >
-                                {copy.nav.contact}
-                            </a>
+                            {view === 'engineer' ? (
+                                <>
+                                    <a
+                                        href="#projects"
+                                        className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                                    >
+                                        <BookOpen size={16} aria-hidden="true" />
+                                        {copy.audience.hero.viewCaseStudies}
+                                    </a>
+                                    <a
+                                        href="https://github.com/cajty"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-5 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-blue-500 hover:text-blue-600 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200 dark:hover:border-blue-400 dark:hover:text-blue-300"
+                                    >
+                                        <Github size={16} aria-hidden="true" />
+                                        {copy.projects.viewGithub}
+                                    </a>
+                                </>
+                            ) : (
+                                <>
+                                    <a
+                                        href={CV_URL}
+                                        download
+                                        className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                                    >
+                                        <Download size={16} aria-hidden="true" />
+                                        {copy.contact.cvCta}
+                                    </a>
+                                    <a
+                                        href="#contact"
+                                        className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-5 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-blue-500 hover:text-blue-600 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200 dark:hover:border-blue-400 dark:hover:text-blue-300"
+                                    >
+                                        {copy.nav.contact}
+                                    </a>
+                                </>
+                            )}
                         </motion.div>
 
                         {/* Social Links */}

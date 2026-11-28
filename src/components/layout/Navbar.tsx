@@ -2,8 +2,11 @@
 
 import { useState } from 'react';
 import { Download, Languages, Menu, Moon, Sun, X } from 'lucide-react';
+import { NAV_SECTION_ORDER, type NavSectionId } from '../../lib/audience';
 import { useDarkMode } from '../../hooks/useDarkMode';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAudience } from '../audience/AudienceProvider';
+import { AudienceSwitcher } from '../audience/AudienceSwitcher';
 
 const CV_URL = '/ayoub_belyamane_cv.pdf';
 
@@ -11,14 +14,20 @@ export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const { isDark, toggle } = useDarkMode();
     const { language, setLanguage, copy } = useLanguage();
+    const { view } = useAudience();
 
-    const navItems = [
-        { label: copy.nav.about, href: '#about' },
-        { label: copy.nav.skills, href: '#skills' },
-        { label: copy.nav.projects, href: '#projects' },
-        { label: copy.nav.experience, href: '#experience' },
-        { label: copy.nav.contact, href: '#contact' },
-    ];
+    const navLabels: Record<NavSectionId, string> = {
+        about: copy.nav.about,
+        skills: copy.nav.skills,
+        projects: copy.nav.projects,
+        experience: copy.nav.experience,
+        contact: copy.nav.contact,
+    };
+
+    const navItems = NAV_SECTION_ORDER[view].map((id) => ({
+        label: navLabels[id],
+        href: `#${id}`,
+    }));
 
     const toggleLanguage = () => setLanguage(language === 'en' ? 'fr' : 'en');
 
@@ -38,7 +47,7 @@ export function Navbar() {
 
                     {/* Desktop Navigation */}
                     <div className="hidden lg:block">
-                        <div className="ml-10 flex items-center space-x-6">
+                        <div className="ml-10 flex items-center space-x-4 xl:space-x-6">
                             {navItems.map((item) => (
                                 <a
                                     key={item.href}
@@ -48,6 +57,7 @@ export function Navbar() {
                                     {item.label}
                                 </a>
                             ))}
+                            <AudienceSwitcher />
                             <a
                                 href={CV_URL}
                                 download
@@ -76,6 +86,7 @@ export function Navbar() {
 
                     {/* Mobile menu button */}
                     <div className="flex items-center gap-2 lg:hidden">
+                        <AudienceSwitcher />
                         <button
                             onClick={toggleLanguage}
                             aria-label={copy.nav.switchLanguage}
