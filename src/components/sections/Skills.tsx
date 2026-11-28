@@ -1,145 +1,90 @@
+'use client';
+
 import { useState } from 'react';
 import { Container } from '../layout/Container';
 import { motion } from 'framer-motion';
 import { Filter, Star } from 'lucide-react';
-import SpringIcon from '../../../public/images_skills/springio-icon.svg';
-import AngularIcon from '../../../public/images_skills/angular-icon.svg';
-import ReactIcon from '../../../public/images_skills/reactjs-icon.svg';
-import DockerIcon from '../../../public/images_skills/docker-icon.svg';
-import ElectronIcon from '../../../public/images_skills/electronjs-icon.svg';
-import FastAPIIcon from '../../../public/images_skills/fastapi-icon.svg';
-import PostmanIcon from '../../../public/images_skills/getpostman-icon.svg';
-import GitIcon from '../../../public/images_skills/git-scm-icon.svg';
-import JavaIcon from '../../../public/images_skills/java-icon.svg';
-import JavaScriptIcon from '../../../public/images_skills/javascript-icon.svg';
-import JenkinsIcon from '../../../public/images_skills/jenkins-icon.svg';
-import JiraIcon from '../../../public/images_skills/jira-3.svg';
-import LangchainIcon from '../../../public/images_skills/langchain.svg';
-import LaravelIcon from '../../../public/images_skills/laravel-icon.svg';
-import MySQLIcon from '../../../public/images_skills/mysql-icon.svg';
-import OllamaIcon from '../../../public/images_skills/ollama.svg';
-import PHPIcon from '../../../public/images_skills/php-icon.svg';
-import PostgreSQLIcon from '../../../public/images_skills/postgresql-icon.svg';
-import PythonIcon from '../../../public/images_skills/python-icon.svg';
-import TailwindCSSIcon from '../../../public/images_skills/tailwindcss-icon.svg';
-import VueIcon from '../../../public/images_skills/vuejs-icon.svg';
+import { useLanguage } from '../../i18n/LanguageContext';
+import type { Copy } from '../../i18n/translations';
 
-const skills = [
-    {
-        name: 'Spring',
-        category: 'Backend',
-        icon: SpringIcon,
-        featured: true
-    },
-    {
-        name: 'Angular',
-        category: 'Frontend',
-        icon: AngularIcon,
-        featured: true
-    },
-    {
-        name: 'React',
-        category: 'Frontend',
-        icon: ReactIcon,
-        featured: true
-    },
-    {
-        name: 'Docker',
-        category: 'DevOps',
-        icon: DockerIcon
-    },
-    {
-        name: 'Electron',
-        category: 'Desktop',
-        icon: ElectronIcon
-    },
-    {
-        name: 'FastAPI',
-        category: 'Backend',
-        icon: FastAPIIcon
-    },
-    {
-        name: 'Postman',
-        category: 'Tools',
-        icon: PostmanIcon
-    },
-    {
-        name: 'Git',
-        category: 'Tools',
-        icon: GitIcon
-    },
-    {
-        name: 'Java',
-        category: 'Backend',
-        icon: JavaIcon
-    },
-    {
-        name: 'JavaScript',
-        category: 'Frontend',
-        icon: JavaScriptIcon
-    },
-    {
-        name: 'Jenkins',
-        category: 'DevOps',
-        icon: JenkinsIcon
-    },
-    {
-        name: 'Jira',
-        category: 'Tools',
-        icon: JiraIcon
-    },
-    {
-        name: 'Langchain',
-        category: 'AI',
-        icon: LangchainIcon
-    },
-    {
-        name: 'Laravel',
-        category: 'Backend',
-        icon: LaravelIcon
-    },
-    {
-        name: 'MySQL',
-        category: 'Database',
-        icon: MySQLIcon
-    },
-    {
-        name: 'Ollama',
-        category: 'AI',
-        icon: OllamaIcon
-    },
-    {
-        name: 'PHP',
-        category: 'Backend',
-        icon: PHPIcon
-    },
-    {
-        name: 'PostgreSQL',
-        category: 'Database',
-        icon: PostgreSQLIcon
-    },
-    {
-        name: 'Python',
-        category: 'Backend',
-        icon: PythonIcon
-    },
-    {
-        name: 'TailwindCSS',
-        category: 'Frontend',
-        icon: TailwindCSSIcon
-    },
-    {
-        name: 'Vue.js',
-        category: 'Frontend',
-        icon: VueIcon
-    }
-] as const;
+const SpringIcon = '/images_skills/springio-icon.svg';
+const ReactIcon = '/images_skills/reactjs-icon.svg';
+const DockerIcon = '/images_skills/docker-icon.svg';
+const ElectronIcon = '/images_skills/electronjs-icon.svg';
+const FastAPIIcon = '/images_skills/fastapi-icon.svg';
+const PostmanIcon = '/images_skills/getpostman-icon.svg';
+const GitIcon = '/images_skills/git-scm-icon.svg';
+const JavaIcon = '/images_skills/java-icon.svg';
+const JavaScriptIcon = '/images_skills/javascript-icon.svg';
+const LangchainIcon = '/images_skills/langchain.svg';
+const MySQLIcon = '/images_skills/mysql-icon.svg';
+const OllamaIcon = '/images_skills/ollama.svg';
+const PostgreSQLIcon = '/images_skills/postgresql-icon.svg';
+const PythonIcon = '/images_skills/python-icon.svg';
+const TailwindCSSIcon = '/images_skills/tailwindcss-icon.svg';
+
+type CategoryKey = keyof Copy['skills']['categories'];
+
+interface Skill {
+    name: string;
+    category: CategoryKey;
+    icon?: string;
+    short?: string;
+    featured?: boolean;
+}
+
+const skills: Skill[] = [
+    // Backend
+    { name: 'Python', category: 'backend', icon: PythonIcon, featured: true },
+    { name: 'FastAPI', category: 'backend', icon: FastAPIIcon, featured: true },
+    { name: 'Java', category: 'backend', icon: JavaIcon },
+    { name: 'Spring Boot', category: 'backend', icon: SpringIcon, featured: true },
+    { name: 'Spring Cloud', category: 'backend', short: 'SC' },
+
+    // Frontend
+    { name: 'React.js', category: 'frontend', icon: ReactIcon, featured: true },
+    { name: 'Next.js', category: 'frontend', short: 'N' },
+    { name: 'TypeScript', category: 'frontend', short: 'TS' },
+    { name: 'JavaScript', category: 'frontend', icon: JavaScriptIcon },
+    { name: 'Tailwind CSS', category: 'frontend', icon: TailwindCSSIcon },
+    { name: 'Streamlit', category: 'frontend', short: 'ST' },
+    { name: 'Electron', category: 'frontend', icon: ElectronIcon },
+
+    // AI & Machine Learning
+    { name: 'LangChain', category: 'ai', icon: LangchainIcon, featured: true },
+    { name: 'LangGraph', category: 'ai', short: 'LG' },
+    { name: 'scikit-learn', category: 'ai', short: 'SK' },
+    { name: 'llama.cpp', category: 'ai', short: 'LC' },
+    { name: 'Ollama', category: 'ai', icon: OllamaIcon },
+
+    // Databases
+    { name: 'PostgreSQL', category: 'databases', icon: PostgreSQLIcon, featured: true },
+    { name: 'MySQL', category: 'databases', icon: MySQLIcon },
+    { name: 'MongoDB', category: 'databases', short: 'MG' },
+    { name: 'Supabase', category: 'databases', short: 'SB' },
+    { name: 'Redis', category: 'databases', short: 'RD' },
+
+    // Cloud & DevOps
+    { name: 'AWS (SES)', category: 'devops', short: 'AWS' },
+    { name: 'Docker', category: 'devops', icon: DockerIcon },
+    { name: 'GitHub Actions', category: 'devops', short: 'GH' },
+    { name: 'Git', category: 'devops', icon: GitIcon },
+    { name: 'Linux', category: 'devops', short: 'LX' },
+    { name: 'Bash', category: 'devops', short: 'SH' },
+    { name: 'Postman', category: 'devops', icon: PostmanIcon },
+
+    // Testing & Security
+    { name: 'JUnit', category: 'testing', short: 'JU' },
+    { name: 'Mockito', category: 'testing', short: 'MK' },
+    { name: 'OAuth2 / JWT', category: 'testing', short: 'JWT' },
+];
 
 const categories = [...new Set(skills.map(skill => skill.category))];
 
-function SkillIcon({ name, icon, featured, index }: {
+function SkillIcon({ name, icon, short, featured, index }: {
     name: string;
-    icon: string;
+    icon?: string;
+    short?: string;
     featured?: boolean;
     index: number;
 }) {
@@ -149,47 +94,54 @@ function SkillIcon({ name, icon, featured, index }: {
             animate={{ opacity: 1, y: 0 }}
             transition={{
                 duration: 0.5,
-                delay: index * 0.1,
+                delay: index * 0.05,
                 ease: "easeOut"
             }}
             whileHover={{
                 scale: 1.05,
                 transition: { duration: 0.2 }
             }}
-            className={`flex flex-col items-center gap-3 p-6 rounded-xl transition-all shadow-sm hover:shadow-md
+            className={`flex flex-col items-center gap-2 p-3 sm:gap-3 sm:p-6 rounded-xl transition-all shadow-sm hover:shadow-md
                 ${featured
                 ? 'bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 ring-2 ring-blue-500/20'
                 : 'bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800'}`}
         >
             <motion.div
-                className="w-16 h-16 flex items-center justify-center relative"
+                className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center relative"
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.5 }}
             >
-                <img
-                    src={icon}
-                    alt={`${name} logo`}
-                    className="w-12 h-12 object-contain"
-                />
+                {icon ? (
+                    <img
+                        src={icon}
+                        alt=""
+                        className="w-9 h-9 sm:w-12 sm:h-12 object-contain"
+                    />
+                ) : (
+                    <span className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-blue-500/10 text-xs font-bold text-blue-600 sm:text-sm dark:text-blue-300">
+                        {short || name.slice(0, 2)}
+                    </span>
+                )}
                 {featured && (
-                    <Star className="w-4 h-4 text-blue-500 absolute top-0 right-0" />
+                    <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-500 absolute top-0 right-0" aria-hidden="true" />
                 )}
             </motion.div>
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{name}</span>
+            <span className="text-[11px] sm:text-sm font-medium text-center leading-tight text-gray-700 dark:text-gray-300">{name}</span>
         </motion.div>
     );
 }
 
 export function Skills() {
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+    const [selectedCategory, setSelectedCategory] = useState<CategoryKey | null>(null);
     const [isFilterOpen, setIsFilterOpen] = useState(false);
+    const { copy } = useLanguage();
 
     const filteredSkills = selectedCategory
         ? skills.filter(skill => skill.category === selectedCategory)
         : skills;
 
     return (
-        <section id="skills" className="section py-24 bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900 dark:to-neutral-800">
+        <section id="skills" className="section py-16 sm:py-24 bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900 dark:to-neutral-800">
             <Container>
                 <motion.div
                     className="max-w-6xl mx-auto"
@@ -199,26 +151,28 @@ export function Skills() {
                 >
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-6">
                         <motion.h2
-                            className="text-4xl font-bold text-neutral-900 dark:text-neutral-100"
+                            className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100"
                             initial={{ x: -20 }}
                             animate={{ x: 0 }}
                             transition={{ duration: 0.5 }}
                         >
-                            Technical Expertise
-                            <span className="block text-lg font-normal text-gray-600 dark:text-gray-400 mt-2">
-                                Specialized in Spring & Angular Development
+                            {copy.skills.title}
+                            <span className="block text-base sm:text-lg font-normal text-gray-600 dark:text-gray-400 mt-2">
+                                {copy.skills.subtitle}
                             </span>
                         </motion.h2>
 
                         <div className="relative">
                             <motion.button
                                 onClick={() => setIsFilterOpen(!isFilterOpen)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all"
+                                aria-expanded={isFilterOpen}
+                                aria-haspopup="listbox"
+                                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                             >
-                                <Filter className="w-4 h-4" />
-                                <span>{selectedCategory || 'All Skills'}</span>
+                                <Filter className="w-4 h-4" aria-hidden="true" />
+                                <span>{selectedCategory ? copy.skills.categories[selectedCategory] : copy.skills.all}</span>
                             </motion.button>
 
                             {isFilterOpen && (
@@ -227,15 +181,18 @@ export function Skills() {
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -10 }}
+                                    role="listbox"
                                 >
                                     <button
                                         onClick={() => {
                                             setSelectedCategory(null);
                                             setIsFilterOpen(false);
                                         }}
+                                        role="option"
+                                        aria-selected={selectedCategory === null}
                                         className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
                                     >
-                                        All Skills
+                                        {copy.skills.all}
                                     </button>
                                     {categories.map(category => (
                                         <button
@@ -244,9 +201,11 @@ export function Skills() {
                                                 setSelectedCategory(category);
                                                 setIsFilterOpen(false);
                                             }}
+                                            role="option"
+                                            aria-selected={selectedCategory === category}
                                             className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
                                         >
-                                            {category}
+                                            {copy.skills.categories[category]}
                                         </button>
                                     ))}
                                 </motion.div>
@@ -255,7 +214,7 @@ export function Skills() {
                     </div>
 
                     <motion.div
-                        className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+                        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-6"
                         layout
                     >
                         {filteredSkills.map((skill, index) => (
@@ -271,3 +230,5 @@ export function Skills() {
         </section>
     );
 }
+
+export default Skills;

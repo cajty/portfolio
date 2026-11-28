@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://belyamaneayoub.vercel.app/sitemap.xml

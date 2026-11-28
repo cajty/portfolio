@@ -1,17 +1,18 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Code, Book, Globe, Users, Lightbulb, GitBranch } from 'lucide-react';
-import { Container } from '../layout/Container';
-import { useState, useRef } from 'react';
+'use client';
 
-interface SkillCard {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-}
+import { motion, useScroll, useTransform } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+import { Code, Brain, Database, Cloud, Globe, Users } from 'lucide-react';
+import { Container } from '../layout/Container';
+import { useRef, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const cardIcons = [Code, Brain, Database, Cloud, Globe, Users];
 
 export function About() {
   const [activeCard, setActiveCard] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const { copy } = useLanguage();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -21,40 +22,7 @@ export function About() {
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
 
-  const skills: SkillCard[] = [
-    {
-      icon: Code,
-      title: "Full Stack Development",
-      description: "Spring, Vue.js, FastAPI, Laravel, and modern web technologies"
-    },
-    {
-      icon: Book,
-      title: "Continuous Learning",
-      description: "Currently at YouCode | UM6P, expanding development skills"
-    },
-    {
-      icon: Globe,
-      title: "Languages",
-      description: "Arabic (Native), English (B1), French (B2)"
-    },
-    {
-      icon: Users,
-      title: "Team Collaboration",
-      description: "Experience with Agile methodologies and Scrum"
-    },
-    {
-      icon: Lightbulb,
-      title: "Problem Solving",
-      description: "Strong analytical skills and creative solution design"
-    },
-    {
-      icon: GitBranch,
-      title: "Version Control",
-      description: "Proficient with Git and GitHub for code management"
-    }
-  ];
-
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -64,7 +32,7 @@ export function About() {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
@@ -80,10 +48,10 @@ export function About() {
       <section
           ref={containerRef}
           id="about"
-          className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-900 dark:to-neutral-800"
+          className="relative py-12 sm:py-20 overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-900 dark:to-neutral-800"
       >
         {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           {[...Array(3)].map((_, i) => (
               <motion.div
                   key={i}
@@ -120,17 +88,17 @@ export function About() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="text-center space-y-4"
+                className="max-w-3xl space-y-4 text-left"
             >
               <motion.h2
                   variants={itemVariants}
                   className="text-3xl md:text-4xl font-bold"
               >
-                About Me
+                {copy.about.title}
               </motion.h2>
               <motion.div
                   variants={itemVariants}
-                  className="w-20 h-1 bg-blue-500 mx-auto rounded-full"
+                  className="w-20 h-1 bg-blue-500 rounded-full"
               />
             </motion.div>
 
@@ -149,16 +117,11 @@ export function About() {
                     variants={itemVariants}
                     className="prose dark:prose-invert max-w-none space-y-4"
                 >
-                  <p className="text-lg md:text-xl leading-relaxed">
-                    I'm a passionate Full Stack Developer with expertise in building modern web applications
-                    and enterprise solutions. My journey in software development began with a strong foundation
-                    in physics, which helps me approach complex problems with analytical precision.
-                  </p>
-                  <p className="text-lg md:text-xl leading-relaxed">
-                    Currently pursuing Full Stack Development at YouCode | UM6P, I specialize in creating
-                    scalable applications using Spring, Vue.js, and FastAPI. My recent work includes developing
-                    an AI-powered chatbot and building secure banking systems.
-                  </p>
+                  {copy.about.paragraphs.map((paragraph, index) => (
+                    <p key={index} className="text-base leading-relaxed sm:text-lg md:text-xl">
+                      {paragraph}
+                    </p>
+                  ))}
                 </motion.div>
 
                 {/* Quick Facts */}
@@ -166,25 +129,18 @@ export function About() {
                     variants={itemVariants}
                     className="space-y-6"
                 >
-                  <h3 className="text-xl md:text-2xl font-semibold">Quick Facts</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {[
-                      { emoji: "🌍", text: "Based in Salé, Morocco" },
-                      { emoji: "💼", text: "Open to new opportunities" },
-                      { emoji: "🎓", text: "Physics Background" },
-                      { emoji: "🤖", text: "AI Enthusiast" },
-                      { emoji: "🚀", text: "Project-driven learner" },
-                      { emoji: "🤝", text: "Team Collaborator" }
-                    ].map((fact, index) => (
+                  <h3 className="text-xl md:text-2xl font-semibold">{copy.about.quickFactsTitle}</h3>
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                    {copy.about.facts.map((fact, index) => (
                         <motion.div
                             key={index}
                             variants={itemVariants}
                             whileHover={{ scale: 1.02, x: 5 }}
-                            className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-neutral-800/50 backdrop-blur-sm
-                               shadow-sm hover:shadow-md transition-all duration-300"
+                            className="flex items-center gap-2 p-2.5 rounded-lg bg-white/50 dark:bg-neutral-800/50 backdrop-blur-sm
+                               shadow-sm hover:shadow-md transition-all duration-300 sm:gap-3 sm:p-3"
                         >
-                          <span className="text-2xl">{fact.emoji}</span>
-                          <span className="text-base md:text-lg">{fact.text}</span>
+                          <span className="text-lg sm:text-2xl" aria-hidden="true">{fact.emoji}</span>
+                          <span className="text-xs sm:text-base md:text-lg">{fact.text}</span>
                         </motion.div>
                     ))}
                   </div>
@@ -197,15 +153,20 @@ export function About() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                  className="grid grid-cols-2 gap-3 sm:gap-4"
               >
-                {skills.map((skill, index) => (
+                {copy.about.cards.map((card, index) => {
+                  const Icon = cardIcons[index] || Code;
+                  return (
                     <motion.div
                         key={index}
                         variants={itemVariants}
                         whileHover={{ scale: 1.02, y: -5 }}
                         whileTap={{ scale: 0.98 }}
-                        className={`relative p-6 rounded-xl transition-all duration-300 cursor-pointer
+                        onFocus={() => setActiveCard(index)}
+                        onBlur={() => setActiveCard(null)}
+                        tabIndex={0}
+                        className={`relative p-4 sm:p-6 rounded-xl transition-all duration-300 cursor-pointer
                     backdrop-blur-sm transform-gpu
                     ${activeCard === index
                             ? 'bg-blue-500 text-white shadow-lg scale-105'
@@ -222,23 +183,26 @@ export function About() {
                             scale: activeCard === index ? 1.05 : 1,
                           }}
                           transition={{ duration: 0.3 }}
+                          aria-hidden="true"
                       />
 
                       {/* Card Content */}
                       <div className="relative z-10">
-                        <skill.icon
-                            className={`w-8 h-8 mb-4 transition-colors duration-300
+                        <Icon
+                            className={`w-7 h-7 mb-3 sm:w-8 sm:h-8 sm:mb-4 transition-colors duration-300
                         ${activeCard === index ? 'text-white' : 'text-blue-500'}`}
+                            aria-hidden="true"
                         />
-                        <h3 className="text-lg font-semibold mb-2">{skill.title}</h3>
-                        <p className={`text-sm transition-colors duration-300
+                        <h3 className="text-sm font-semibold mb-2 leading-snug sm:text-lg">{card.title}</h3>
+                        <p className={`text-xs sm:text-sm transition-colors duration-300
                       ${activeCard === index ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`}
                         >
-                          {skill.description}
+                          {card.description}
                         </p>
                       </div>
                     </motion.div>
-                ))}
+                  );
+                })}
               </motion.div>
             </div>
           </motion.div>
