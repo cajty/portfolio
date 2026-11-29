@@ -22,6 +22,23 @@ const OllamaIcon = '/images_skills/ollama.svg';
 const PostgreSQLIcon = '/images_skills/postgresql-icon.svg';
 const PythonIcon = '/images_skills/python-icon.svg';
 const TailwindCSSIcon = '/images_skills/tailwindcss-icon.svg';
+const SpringCloudIcon = '/images_skills/spring-cloud-icon.svg';
+const NextJSIcon = '/images_skills/nextjs-icon.svg';
+const TypeScriptIcon = '/images_skills/typescript-icon.svg';
+const StreamlitIcon = '/images_skills/streamlit-icon.svg';
+const LangGraphIcon = '/images_skills/langgraph-icon.svg';
+const ScikitLearnIcon = '/images_skills/scikitlearn-icon.svg';
+const LlamaCppIcon = '/images_skills/llamacpp-icon.svg';
+const MongoDBIcon = '/images_skills/mongodb-icon.svg';
+const SupabaseIcon = '/images_skills/supabase-icon.svg';
+const RedisIcon = '/images_skills/redis-icon.svg';
+const AwsIcon = '/images_skills/aws-icon.svg';
+const GitHubActionsIcon = '/images_skills/github-actions-icon.svg';
+const LinuxIcon = '/images_skills/linux-icon.svg';
+const BashIcon = '/images_skills/bash-icon.svg';
+const JUnitIcon = '/images_skills/junit-icon.svg';
+const MockitoIcon = '/images_skills/mockito-icon.svg';
+const JwtIcon = '/images_skills/jwt-icon.svg';
 
 type CategoryKey = keyof Copy['skills']['categories'];
 
@@ -29,6 +46,7 @@ interface Skill {
     name: string;
     category: CategoryKey;
     icon?: string;
+    iconClassName?: string;
     short?: string;
     featured?: boolean;
 }
@@ -39,51 +57,52 @@ const skills: Skill[] = [
     { name: 'FastAPI', category: 'backend', icon: FastAPIIcon, featured: true },
     { name: 'Java', category: 'backend', icon: JavaIcon },
     { name: 'Spring Boot', category: 'backend', icon: SpringIcon, featured: true },
-    { name: 'Spring Cloud', category: 'backend', short: 'SC' },
+    { name: 'Spring Cloud', category: 'backend', icon: SpringCloudIcon },
 
     // Frontend
     { name: 'React.js', category: 'frontend', icon: ReactIcon, featured: true },
-    { name: 'Next.js', category: 'frontend', short: 'N' },
-    { name: 'TypeScript', category: 'frontend', short: 'TS' },
+    { name: 'Next.js', category: 'frontend', icon: NextJSIcon, iconClassName: 'dark:invert' },
+    { name: 'TypeScript', category: 'frontend', icon: TypeScriptIcon },
     { name: 'JavaScript', category: 'frontend', icon: JavaScriptIcon },
     { name: 'Tailwind CSS', category: 'frontend', icon: TailwindCSSIcon },
-    { name: 'Streamlit', category: 'frontend', short: 'ST' },
-    { name: 'Electron', category: 'frontend', icon: ElectronIcon },
+    { name: 'Streamlit', category: 'frontend', icon: StreamlitIcon },
+    { name: 'Electron', category: 'frontend', icon: ElectronIcon, iconClassName: 'dark:invert' },
 
     // AI & Machine Learning
     { name: 'LangChain', category: 'ai', icon: LangchainIcon, featured: true },
-    { name: 'LangGraph', category: 'ai', short: 'LG' },
-    { name: 'scikit-learn', category: 'ai', short: 'SK' },
-    { name: 'llama.cpp', category: 'ai', short: 'LC' },
-    { name: 'Ollama', category: 'ai', icon: OllamaIcon },
+    { name: 'LangGraph', category: 'ai', icon: LangGraphIcon },
+    { name: 'scikit-learn', category: 'ai', icon: ScikitLearnIcon },
+    { name: 'llama.cpp', category: 'ai', icon: LlamaCppIcon },
+    { name: 'Ollama', category: 'ai', icon: OllamaIcon, iconClassName: 'dark:invert' },
 
     // Databases
     { name: 'PostgreSQL', category: 'databases', icon: PostgreSQLIcon, featured: true },
     { name: 'MySQL', category: 'databases', icon: MySQLIcon },
-    { name: 'MongoDB', category: 'databases', short: 'MG' },
-    { name: 'Supabase', category: 'databases', short: 'SB' },
-    { name: 'Redis', category: 'databases', short: 'RD' },
+    { name: 'MongoDB', category: 'databases', icon: MongoDBIcon },
+    { name: 'Supabase', category: 'databases', icon: SupabaseIcon },
+    { name: 'Redis', category: 'databases', icon: RedisIcon },
 
     // Cloud & DevOps
-    { name: 'AWS (SES)', category: 'devops', short: 'AWS' },
+    { name: 'AWS (SES)', category: 'devops', icon: AwsIcon },
     { name: 'Docker', category: 'devops', icon: DockerIcon },
-    { name: 'GitHub Actions', category: 'devops', short: 'GH' },
+    { name: 'GitHub Actions', category: 'devops', icon: GitHubActionsIcon },
     { name: 'Git', category: 'devops', icon: GitIcon },
-    { name: 'Linux', category: 'devops', short: 'LX' },
-    { name: 'Bash', category: 'devops', short: 'SH' },
+    { name: 'Linux', category: 'devops', icon: LinuxIcon },
+    { name: 'Bash', category: 'devops', icon: BashIcon },
     { name: 'Postman', category: 'devops', icon: PostmanIcon },
 
     // Testing & Security
-    { name: 'JUnit', category: 'testing', short: 'JU' },
-    { name: 'Mockito', category: 'testing', short: 'MK' },
-    { name: 'OAuth2 / JWT', category: 'testing', short: 'JWT' },
+    { name: 'JUnit', category: 'testing', icon: JUnitIcon },
+    { name: 'Mockito', category: 'testing', icon: MockitoIcon },
+    { name: 'OAuth2 / JWT', category: 'testing', icon: JwtIcon },
 ];
 
 const categories = [...new Set(skills.map(skill => skill.category))];
 
-function SkillIcon({ name, icon, short, featured, index }: {
+function SkillIcon({ name, icon, iconClassName, short, featured, index }: {
     name: string;
     icon?: string;
+    iconClassName?: string;
     short?: string;
     featured?: boolean;
     index: number;
@@ -115,7 +134,7 @@ function SkillIcon({ name, icon, short, featured, index }: {
                     <img
                         src={icon}
                         alt=""
-                        className="w-9 h-9 sm:w-12 sm:h-12 object-contain"
+                        className={`w-9 h-9 sm:w-12 sm:h-12 object-contain ${iconClassName ?? ''}`}
                     />
                 ) : (
                     <span className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-blue-500/10 text-xs font-bold text-blue-600 sm:text-sm dark:text-blue-300">
