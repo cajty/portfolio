@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Download, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_SECTION_ORDER, type NavSectionId } from '../../lib/audience';
 import { useDarkMode } from '../../hooks/useDarkMode';
@@ -15,6 +17,8 @@ export function Navbar() {
     const { isDark, toggle } = useDarkMode();
     const { language, setLanguage, copy } = useLanguage();
     const { view } = useAudience();
+    const pathname = usePathname();
+    const isHome = pathname === '/';
 
     const navLabels: Record<NavSectionId, string> = {
         about: copy.nav.about,
@@ -25,8 +29,9 @@ export function Navbar() {
     };
 
     const navItems = NAV_SECTION_ORDER[view].map((id) => ({
+        id,
         label: navLabels[id],
-        href: `#${id}`,
+        href: id === 'projects' ? '/projects' : `${isHome ? '' : '/'}#${id}`,
     }));
 
     const toggleLanguage = () => setLanguage(language === 'en' ? 'fr' : 'en');
@@ -36,26 +41,31 @@ export function Navbar() {
             <div className="container mx-auto px-4">
                 <div className="flex h-16 items-center justify-between">
                     <div className="flex items-center">
-                        <a
-                            href="#"
+                        <Link
+                            href="/"
                             aria-label={copy.nav.home}
                             className="text-xl font-bold text-primary-600 dark:text-primary-400"
                         >
                             cajty
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Desktop Navigation */}
                     <div className="hidden lg:block">
                         <div className="ml-10 flex items-center space-x-4 xl:space-x-6">
                             {navItems.map((item) => (
-                                <a
-                                    key={item.href}
+                                <Link
+                                    key={item.id}
                                     href={item.href}
+                                    aria-current={
+                                        item.id === 'projects' && pathname.startsWith('/projects')
+                                            ? 'page'
+                                            : undefined
+                                    }
                                     className="text-sm font-medium text-neutral-600 hover:text-primary-600 dark:text-neutral-300 dark:hover:text-primary-400"
                                 >
                                     {item.label}
-                                </a>
+                                </Link>
                             ))}
                             <AudienceSwitcher />
                             <a
@@ -119,14 +129,19 @@ export function Navbar() {
                     <div className="lg:hidden" id="mobile-menu">
                         <div className="-mx-4 max-h-[calc(100dvh-4rem)] overflow-y-auto space-y-1 border-t border-neutral-200 bg-white px-6 pb-4 pt-2 shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
                             {navItems.map((item) => (
-                                <a
-                                    key={item.href}
+                                <Link
+                                    key={item.id}
                                     href={item.href}
                                     onClick={() => setIsOpen(false)}
+                                    aria-current={
+                                        item.id === 'projects' && pathname.startsWith('/projects')
+                                            ? 'page'
+                                            : undefined
+                                    }
                                     className="block rounded-md px-3 py-2 text-base font-medium text-neutral-600 hover:bg-neutral-100 hover:text-primary-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-primary-400"
                                 >
                                     {item.label}
-                                </a>
+                                </Link>
                             ))}
                             <a
                                 href={CV_URL}

@@ -135,76 +135,24 @@ export const en = {
     projects: {
         title: 'Featured Projects',
         subtitle: 'Hackathon wins and production-grade systems built end to end',
+        pageTitle: 'All Projects',
+        pageSubtitle:
+            'Hackathon wins and production systems, with the decisions and outcomes behind them.',
         readCaseStudy: 'Read case study',
         viewGithub: 'View on GitHub',
+        viewLive: 'Live demo',
+        watchDemo: 'Watch demo',
+        viewAll: 'View all projects',
+        backToProjects: 'Back to projects',
+        discussProject: 'Discuss a project',
         more: 'More projects on GitHub',
-        close: 'Close case study',
         labels: {
             challenge: 'The challenge',
             approach: 'What I built',
             outcome: 'Outcome',
             stack: 'Stack',
         },
-        items: [
-            {
-                name: 'PayMatch AI',
-                tagline: 'Automated Invoice & Payment Reconciliation',
-                context: 'GOMYCODE "Come Build with AI" Hackathon',
-                role: 'Solo Developer',
-                date: 'Sep 2026',
-                award: '',
-                highlights: [
-                    'Built an agentic financial reconciliation workflow with LangGraph and Python to automatically match unstructured invoices against general-ledger entries.',
-                    'Separated probabilistic LLM document extraction from deterministic ledger calculations, reaching 98% match precision and cutting manual reconciliation time by 80%.',
-                    'Shipped an interactive Streamlit audit dashboard that lets operators inspect flagged discrepancies and export validated accounting reports in seconds.',
-                ],
-                technologies: ['Python', 'LangGraph', 'LangChain', 'Pydantic', 'Streamlit', 'PostgreSQL'],
-                githubUrl: 'https://github.com/cajty/PayMatch-AI',
-                caseStudy: {
-                    challenge:
-                        'Accounts-payable teams reconcile invoices against purchase orders, goods receipts, and ledger entries that live in separate systems. The documents are unstructured, and a wrong decision means paying a fraudulent or duplicate invoice.',
-                    approach: [
-                        'LangGraph orchestrates an agentic pipeline from document extraction to matching and decisioning.',
-                        'Probabilistic LLM extraction is isolated from deterministic ledger rules and fraud checks, with Pydantic enforcing the contract between them.',
-                        'A Streamlit audit console lets operators inspect flagged discrepancies and export validated reports.',
-                    ],
-                    outcome: [
-                        '98% reconciliation match precision.',
-                        '80% reduction in manual reconciliation time.',
-                        'Auditable PAY / REVIEW / BLOCK decisions operators can verify in seconds.',
-                    ],
-                },
-            },
-            {
-                name: 'OmniWatch',
-                tagline: 'AI-Powered Predictive Industrial Maintenance',
-                context: 'Teal Hackathon 2025',
-                role: 'Team of 2',
-                date: '2025',
-                award: '3rd Place — Teal Hackathon 2025',
-                highlights: [
-                    'Owned the end-to-end ingestion and ML architecture: built a real-time FastAPI IoT pipeline normalizing 10,000+ sensor records from the AI4I 2020 dataset.',
-                    'Trained HistGradientBoosting and Isolation Forest models, reaching 94% anomaly-detection recall while reducing false maintenance alerts.',
-                    'Integrated local llama.cpp agents through LangChain to generate automated root-cause diagnostics and concrete repair steps in under 2 seconds.',
-                ],
-                technologies: ['FastAPI', 'scikit-learn', 'LangChain', 'llama.cpp', 'React', 'PostgreSQL', 'Docker'],
-                githubUrl: 'https://github.com/cajty',
-                caseStudy: {
-                    challenge:
-                        'Industrial equipment fails silently. Sensor noise makes real anomalies hard to separate from false alarms, and maintenance teams need actionable diagnoses, not raw scores.',
-                    approach: [
-                        'A real-time FastAPI IoT ingestion pipeline normalizes 10,000+ sensor records from the AI4I 2020 dataset.',
-                        'HistGradientBoosting and Isolation Forest models flag anomalies, tuned for recall over easy wins.',
-                        'Local llama.cpp agents orchestrated with LangChain turn detections into root-cause diagnostics and repair steps.',
-                    ],
-                    outcome: [
-                        '94% anomaly-detection recall.',
-                        'Root-cause diagnostics and repair steps in under 2 seconds.',
-                        '3rd place at the Teal Hackathon 2025.',
-                    ],
-                },
-            },
-        ],
+
     },
     career: {
         experiences: 'Experiences',
@@ -463,76 +411,24 @@ export const fr: Copy = {
     projects: {
         title: 'Projets phares',
         subtitle: 'Victoires en hackathon et systèmes de production conçus de bout en bout',
+        pageTitle: 'Tous les projets',
+        pageSubtitle:
+            'Victoires en hackathon et systèmes de production, avec les décisions et les résultats derrière chacun.',
         readCaseStudy: "Lire l'étude de cas",
         viewGithub: 'Voir sur GitHub',
+        viewLive: 'Démo en ligne',
+        watchDemo: 'Voir la démo',
+        viewAll: 'Voir tous les projets',
+        backToProjects: 'Retour aux projets',
+        discussProject: 'Discuter d’un projet',
         more: 'Plus de projets sur GitHub',
-        close: "Fermer l'étude de cas",
         labels: {
             challenge: 'Le défi',
             approach: "Ce que j'ai construit",
             outcome: 'Résultat',
             stack: 'Stack technique',
         },
-        items: [
-            {
-                name: 'PayMatch AI',
-                tagline: 'Rapprochement Automatisé des Factures & Paiements',
-                context: 'Hackathon GOMYCODE « Come Build with AI »',
-                role: 'Développeur Solo',
-                date: 'Sep 2026',
-                award: '',
-                highlights: [
-                    "Création d'un flux de rapprochement financier agentique avec LangGraph et Python pour associer automatiquement les factures non structurées aux écritures du grand livre bancaire.",
-                    "Séparation de l'extraction probabiliste de documents LLM des calculs déterministes du grand livre, atteignant une précision de correspondance de 98 % et réduisant le temps de rapprochement manuel de 80 %.",
-                    "Mise en production d'un tableau de bord d'audit interactif Streamlit permettant aux opérateurs d'examiner les écarts signalés et d'exporter des rapports comptables validés en quelques secondes.",
-                ],
-                technologies: ['Python', 'LangGraph', 'LangChain', 'Pydantic', 'Streamlit', 'PostgreSQL'],
-                githubUrl: 'https://github.com/cajty/PayMatch-AI',
-                caseStudy: {
-                    challenge:
-                        "Les équipes comptables rapprochent les factures des bons de commande, des bons de réception et des écritures du grand livre, répartis dans plusieurs systèmes. Les documents sont non structurés et une mauvaise décision signifie payer une facture frauduleuse ou en double.",
-                    approach: [
-                        "LangGraph orchestre un pipeline agentique, de l'extraction du document au matching puis à la décision.",
-                        "L'extraction probabiliste par LLM est isolée des règles déterministes du grand livre et des contrôles de fraude, avec Pydantic comme contrat entre les deux.",
-                        "Une console d'audit Streamlit permet aux opérateurs d'examiner les écarts signalés et d'exporter des rapports validés.",
-                    ],
-                    outcome: [
-                        'Précision de rapprochement de 98 %.',
-                        'Réduction de 80 % du temps de rapprochement manuel.',
-                        'Décisions PAY / REVIEW / BLOCK auditables et vérifiables en quelques secondes.',
-                    ],
-                },
-            },
-            {
-                name: 'OmniWatch',
-                tagline: 'Maintenance Prédictive Industrielle par l\'IA',
-                context: 'Teal Hackathon 2025',
-                role: 'Équipe de 2',
-                date: '2025',
-                award: '3e place — Teal Hackathon 2025',
-                highlights: [
-                    "Prise en charge de l'architecture d'ingestion et ML de bout en bout : création d'un pipeline IoT FastAPI en temps réel normalisant plus de 10 000 enregistrements de capteurs du dataset AI4I 2020.",
-                    "Entraînement de modèles HistGradientBoosting et Isolation Forest, atteignant un rappel de détection d'anomalies de 94 % et réduisant les fausses alertes de maintenance.",
-                    "Intégration d'agents locaux llama.cpp via LangChain pour générer des diagnostics automatisés des causes profondes et des étapes de réparation concrètes en moins de 2 secondes.",
-                ],
-                technologies: ['FastAPI', 'scikit-learn', 'LangChain', 'llama.cpp', 'React', 'PostgreSQL', 'Docker'],
-                githubUrl: 'https://github.com/cajty',
-                caseStudy: {
-                    challenge:
-                        "Les équipements industriels tombent en panne sans prévenir. Le bruit des capteurs rend les vraies anomalies difficiles à distinguer des fausses alertes, et les équipes de maintenance ont besoin de diagnostics actionnables, pas de scores bruts.",
-                    approach: [
-                        "Un pipeline d'ingestion IoT FastAPI en temps réel normalise plus de 10 000 enregistrements de capteurs du dataset AI4I 2020.",
-                        'Des modèles HistGradientBoosting et Isolation Forest détectent les anomalies, optimisés pour le rappel.',
-                        'Des agents locaux llama.cpp orchestrés avec LangChain transforment les détections en diagnostics de causes profondes et en étapes de réparation.',
-                    ],
-                    outcome: [
-                        "Rappel de détection d'anomalies de 94 %.",
-                        'Diagnostics et étapes de réparation en moins de 2 secondes.',
-                        '3e place au Teal Hackathon 2025.',
-                    ],
-                },
-            },
-        ],
+
     },
     career: {
         experiences: 'Expériences',

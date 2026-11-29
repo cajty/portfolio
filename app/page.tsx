@@ -1,23 +1,18 @@
-import { cookies } from 'next/headers';
-import { Portfolio } from '@/components/Portfolio';
-import {
-    AUDIENCE_COOKIE,
-    DEFAULT_AUDIENCE_VIEW,
-    parseAudienceView,
-} from '@/lib/audience';
+import { HomeSections } from '@/components/HomeSections';
+import { SiteShell } from '@/components/SiteShell';
+import { resolveAudience } from '@/lib/audience-server';
 
 type HomePageProps = {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-    const [params, cookieStore] = await Promise.all([searchParams, cookies()]);
+    const params = await searchParams;
+    const { initialView, initialPrompt } = await resolveAudience(params);
 
-    const urlView = parseAudienceView(params.view);
-    const savedView = parseAudienceView(cookieStore.get(AUDIENCE_COOKIE)?.value);
-
-    const initialView = urlView ?? savedView ?? DEFAULT_AUDIENCE_VIEW;
-    const initialPrompt = urlView === null && savedView === null;
-
-    return <Portfolio initialView={initialView} initialPrompt={initialPrompt} />;
+    return (
+        <SiteShell initialView={initialView} initialPrompt={initialPrompt}>
+            <HomeSections />
+        </SiteShell>
+    );
 }

@@ -235,7 +235,7 @@ export function Hero() {
                                         alt={copy.hero.photoAlt}
                                         width={900}
                                         height={1350}
-                                        priority
+                                        preload
                                         sizes="(max-width: 640px) 256px, 320px"
                                         className="w-full h-full object-cover object-center"
                                     />
