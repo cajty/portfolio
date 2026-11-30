@@ -27,11 +27,11 @@ export function AudienceSwitcher() {
             aria-haspopup="dialog"
             aria-label={label}
             title={label}
-            className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 xl:px-3"
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-md border border-neutral-300 px-3 py-2 text-base font-bold text-neutral-800 transition-colors hover:bg-neutral-100 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800 xl:px-3"
         >
             <Icon size={18} aria-hidden="true" />
             <span className="hidden xl:inline">{currentLabel}</span>
-            <ChevronDown size={14} className="hidden xl:block" aria-hidden="true" />
+            <ChevronDown size={16} className="hidden xl:block" aria-hidden="true" />
         </button>
     );
 }

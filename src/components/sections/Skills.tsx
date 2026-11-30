@@ -1,44 +1,44 @@
 'use client';
 
 import { useState } from 'react';
+import { Check } from 'lucide-react';
 import { Container } from '../layout/Container';
-import { motion } from 'framer-motion';
-import { Filter, Star } from 'lucide-react';
+import { CollapsibleSection } from './CollapsibleSection';
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { Copy } from '../../i18n/translations';
 
-const SpringIcon = '/images_skills/springio-icon.svg';
-const ReactIcon = '/images_skills/reactjs-icon.svg';
-const DockerIcon = '/images_skills/docker-icon.svg';
-const ElectronIcon = '/images_skills/electronjs-icon.svg';
-const FastAPIIcon = '/images_skills/fastapi-icon.svg';
-const PostmanIcon = '/images_skills/getpostman-icon.svg';
-const GitIcon = '/images_skills/git-scm-icon.svg';
-const JavaIcon = '/images_skills/java-icon.svg';
-const JavaScriptIcon = '/images_skills/javascript-icon.svg';
-const LangchainIcon = '/images_skills/langchain.svg';
-const MySQLIcon = '/images_skills/mysql-icon.svg';
-const OllamaIcon = '/images_skills/ollama.svg';
-const PostgreSQLIcon = '/images_skills/postgresql-icon.svg';
-const PythonIcon = '/images_skills/python-icon.svg';
-const TailwindCSSIcon = '/images_skills/tailwindcss-icon.svg';
-const SpringCloudIcon = '/images_skills/spring-cloud-icon.svg';
-const NextJSIcon = '/images_skills/nextjs-icon.svg';
-const TypeScriptIcon = '/images_skills/typescript-icon.svg';
-const StreamlitIcon = '/images_skills/streamlit-icon.svg';
-const LangGraphIcon = '/images_skills/langgraph-icon.svg';
-const ScikitLearnIcon = '/images_skills/scikitlearn-icon.svg';
-const LlamaCppIcon = '/images_skills/llamacpp-icon.svg';
-const MongoDBIcon = '/images_skills/mongodb-icon.svg';
-const SupabaseIcon = '/images_skills/supabase-icon.svg';
-const RedisIcon = '/images_skills/redis-icon.svg';
-const AwsIcon = '/images_skills/aws-icon.svg';
-const GitHubActionsIcon = '/images_skills/github-actions-icon.svg';
-const LinuxIcon = '/images_skills/linux-icon.svg';
-const BashIcon = '/images_skills/bash-icon.svg';
-const JUnitIcon = '/images_skills/junit-icon.svg';
-const MockitoIcon = '/images_skills/mockito-icon.svg';
-const JwtIcon = '/images_skills/jwt-icon.svg';
+const SpringIcon = '/skills/spring-boot.svg';
+const ReactIcon = '/skills/react.svg';
+const DockerIcon = '/skills/docker.svg';
+const ElectronIcon = '/skills/electron.svg';
+const FastAPIIcon = '/skills/fastapi.svg';
+const PostmanIcon = '/skills/postman.svg';
+const GitIcon = '/skills/git.svg';
+const JavaIcon = '/skills/java.svg';
+const JavaScriptIcon = '/skills/javascript.svg';
+const LangchainIcon = '/skills/langchain.svg';
+const MySQLIcon = '/skills/mysql.svg';
+const OllamaIcon = '/skills/ollama.svg';
+const PostgreSQLIcon = '/skills/postgresql.svg';
+const PythonIcon = '/skills/python.svg';
+const TailwindCSSIcon = '/skills/tailwindcss.svg';
+const SpringCloudIcon = '/skills/spring-cloud.svg';
+const NextJSIcon = '/skills/nextjs.svg';
+const TypeScriptIcon = '/skills/typescript.svg';
+const StreamlitIcon = '/skills/streamlit.svg';
+const LangGraphIcon = '/skills/langgraph.svg';
+const ScikitLearnIcon = '/skills/scikit-learn.svg';
+const LlamaCppIcon = '/skills/llama-cpp.svg';
+const MongoDBIcon = '/skills/mongodb.svg';
+const SupabaseIcon = '/skills/supabase.svg';
+const RedisIcon = '/skills/redis.svg';
+const AwsIcon = '/skills/aws.svg';
+const GitHubActionsIcon = '/skills/github-actions.svg';
+const LinuxIcon = '/skills/linux.svg';
+const BashIcon = '/skills/bash.svg';
+const JUnitIcon = '/skills/junit.svg';
+const MockitoIcon = '/skills/mockito.svg';
+const JwtIcon = '/skills/jwt.svg';
 
 type CategoryKey = keyof Copy['skills']['categories'];
 
@@ -60,7 +60,7 @@ const skills: Skill[] = [
     { name: 'Spring Cloud', category: 'backend', icon: SpringCloudIcon },
 
     // Frontend
-    { name: 'React.js', category: 'frontend', icon: ReactIcon, featured: true },
+    { name: 'React', category: 'frontend', icon: ReactIcon, featured: true },
     { name: 'Next.js', category: 'frontend', icon: NextJSIcon, iconClassName: 'dark:invert' },
     { name: 'TypeScript', category: 'frontend', icon: TypeScriptIcon },
     { name: 'JavaScript', category: 'frontend', icon: JavaScriptIcon },
@@ -83,7 +83,7 @@ const skills: Skill[] = [
     { name: 'Redis', category: 'databases', icon: RedisIcon },
 
     // Cloud & DevOps
-    { name: 'AWS (SES)', category: 'devops', icon: AwsIcon },
+    { name: 'Amazon Web Services (AWS)', category: 'devops', icon: AwsIcon },
     { name: 'Docker', category: 'devops', icon: DockerIcon },
     { name: 'GitHub Actions', category: 'devops', icon: GitHubActionsIcon },
     { name: 'Git', category: 'devops', icon: GitIcon },
@@ -94,157 +94,132 @@ const skills: Skill[] = [
     // Testing & Security
     { name: 'JUnit', category: 'testing', icon: JUnitIcon },
     { name: 'Mockito', category: 'testing', icon: MockitoIcon },
-    { name: 'OAuth2 / JWT', category: 'testing', icon: JwtIcon },
+    { name: 'OAuth 2.0 and JSON Web Tokens (JWT)', category: 'testing', icon: JwtIcon },
 ];
 
-const categories = [...new Set(skills.map(skill => skill.category))];
+const categories = [...new Set(skills.map((skill) => skill.category))];
 
-function SkillIcon({ name, icon, iconClassName, short, featured, index }: {
-    name: string;
-    icon?: string;
-    iconClassName?: string;
-    short?: string;
-    featured?: boolean;
-    index: number;
-}) {
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-                duration: 0.5,
-                delay: index * 0.05,
-                ease: "easeOut"
-            }}
-            whileHover={{
-                scale: 1.05,
-                transition: { duration: 0.2 }
-            }}
-            className={`flex flex-col items-center gap-2 p-3 sm:gap-3 sm:p-6 rounded-xl transition-all shadow-sm hover:shadow-md
-                ${featured
-                ? 'bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 ring-2 ring-blue-500/20'
-                : 'bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800'}`}
-        >
-            <motion.div
-                className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center relative"
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.5 }}
-            >
-                {icon ? (
-                    <img
-                        src={icon}
-                        alt=""
-                        className={`w-9 h-9 sm:w-12 sm:h-12 object-contain ${iconClassName ?? ''}`}
-                    />
-                ) : (
-                    <span className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-blue-500/10 text-xs font-bold text-blue-600 sm:text-sm dark:text-blue-300">
-                        {short || name.slice(0, 2)}
-                    </span>
-                )}
-                {featured && (
-                    <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-500 absolute top-0 right-0" aria-hidden="true" />
-                )}
-            </motion.div>
-            <span className="text-[11px] sm:text-sm font-medium text-center leading-tight text-gray-700 dark:text-gray-300">{name}</span>
-        </motion.div>
-    );
-}
+const filterButton = (active: boolean) =>
+    `inline-flex min-h-11 items-center gap-2 rounded-md border px-3 py-2 text-base font-bold transition-colors ${
+        active
+            ? 'border-primary-700 bg-primary-700 text-white'
+            : 'border-neutral-400 bg-neutral-50 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700'
+    }`;
 
 export function Skills() {
     const [selectedCategory, setSelectedCategory] = useState<CategoryKey | null>(null);
-    const [isFilterOpen, setIsFilterOpen] = useState(false);
     const { copy } = useLanguage();
 
-    const filteredSkills = selectedCategory
-        ? skills.filter(skill => skill.category === selectedCategory)
-        : skills;
+    const shownCategories = selectedCategory ? [selectedCategory] : categories;
 
     return (
-        <section id="skills" className="section py-16 sm:py-24 bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900 dark:to-neutral-800">
+        <section
+            id="skills"
+            className="border-b border-neutral-200 bg-neutral-100 py-16 dark:border-neutral-700 dark:bg-neutral-900 sm:py-20"
+        >
             <Container>
-                <motion.div
-                    className="max-w-6xl mx-auto"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-6">
-                        <motion.h2
-                            className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100"
-                            initial={{ x: -20 }}
-                            animate={{ x: 0 }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            {copy.skills.title}
-                            <span className="block text-base sm:text-lg font-normal text-gray-600 dark:text-gray-400 mt-2">
+                <CollapsibleSection
+                    id="skills"
+                    label={copy.skills.title}
+                    header={
+                        <div className="prose-readable">
+                            <h2 className="text-3xl font-bold sm:text-4xl">
+                                {copy.skills.title}
+                            </h2>
+                            <p className="mb-0 mt-3 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300">
                                 {copy.skills.subtitle}
-                            </span>
-                        </motion.h2>
-
-                        <div className="relative">
-                            <motion.button
-                                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                                aria-expanded={isFilterOpen}
-                                aria-haspopup="listbox"
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all"
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                            >
-                                <Filter className="w-4 h-4" aria-hidden="true" />
-                                <span>{selectedCategory ? copy.skills.categories[selectedCategory] : copy.skills.all}</span>
-                            </motion.button>
-
-                            {isFilterOpen && (
-                                <motion.div
-                                    className="absolute right-0 mt-2 py-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-10"
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -10 }}
-                                    role="listbox"
-                                >
-                                    <button
-                                        onClick={() => {
-                                            setSelectedCategory(null);
-                                            setIsFilterOpen(false);
-                                        }}
-                                        role="option"
-                                        aria-selected={selectedCategory === null}
-                                        className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
-                                    >
-                                        {copy.skills.all}
-                                    </button>
-                                    {categories.map(category => (
-                                        <button
-                                            key={category}
-                                            onClick={() => {
-                                                setSelectedCategory(category);
-                                                setIsFilterOpen(false);
-                                            }}
-                                            role="option"
-                                            aria-selected={selectedCategory === category}
-                                            className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
-                                        >
-                                            {copy.skills.categories[category]}
-                                        </button>
-                                    ))}
-                                </motion.div>
-                            )}
+                            </p>
                         </div>
-                    </div>
+                    }
+                >
+                    <fieldset className="mt-8">
+                        <legend className="text-lg font-bold">{copy.skills.filterLabel}</legend>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                aria-pressed={selectedCategory === null}
+                                onClick={() => setSelectedCategory(null)}
+                                className={filterButton(selectedCategory === null)}
+                            >
+                                {selectedCategory === null && (
+                                    <Check size={16} aria-hidden="true" />
+                                )}
+                                {copy.skills.all}
+                            </button>
+                            {categories.map((category) => (
+                                <button
+                                    key={category}
+                                    type="button"
+                                    aria-pressed={selectedCategory === category}
+                                    onClick={() => setSelectedCategory(category)}
+                                    className={filterButton(selectedCategory === category)}
+                                >
+                                    {selectedCategory === category && (
+                                        <Check size={16} aria-hidden="true" />
+                                    )}
+                                    {copy.skills.categories[category]}
+                                </button>
+                            ))}
+                        </div>
+                    </fieldset>
 
-                    <motion.div
-                        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-6"
-                        layout
-                    >
-                        {filteredSkills.map((skill, index) => (
-                            <SkillIcon
-                                key={skill.name}
-                                {...skill}
-                                index={index}
-                            />
-                        ))}
-                    </motion.div>
-                </motion.div>
+                    <div className="mt-4">
+                        {shownCategories.map((category) => {
+                            const categorySkills = skills.filter(
+                                (skill) => skill.category === category
+                            );
+
+                            return (
+                                <section
+                                    key={category}
+                                    aria-labelledby={`skills-${category}`}
+                                    className="mt-10"
+                                >
+                                    <h3
+                                        id={`skills-${category}`}
+                                        className="text-2xl font-bold"
+                                    >
+                                        {copy.skills.categories[category]}
+                                    </h3>
+                                    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                                        {categorySkills.map((skill) => (
+                                            <li
+                                                key={skill.name}
+                                                className="flex flex-wrap items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-neutral-800"
+                                            >
+                                                <span
+                                                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-700"
+                                                    aria-hidden="true"
+                                                >
+                                                    {skill.icon ? (
+                                                        <img
+                                                            src={skill.icon}
+                                                            alt=""
+                                                            loading="lazy"
+                                                            className={`h-6 w-6 object-contain ${skill.iconClassName ?? ''}`}
+                                                        />
+                                                    ) : (
+                                                        <span className="text-base font-bold text-primary-700 dark:text-primary-300">
+                                                            {skill.short || skill.name.slice(0, 2)}
+                                                        </span>
+                                                    )}
+                                                </span>
+                                                <span className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+                                                    {skill.name}
+                                                </span>
+                                                {skill.featured && (
+                                                    <span className="ml-auto rounded-md border border-primary-700 px-2 py-1 text-base font-bold text-primary-800 dark:border-primary-300 dark:text-primary-200">
+                                                        {copy.skills.coreSkill}
+                                                    </span>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            );
+                        })}
+                    </div>
+                </CollapsibleSection>
             </Container>
         </section>
     );

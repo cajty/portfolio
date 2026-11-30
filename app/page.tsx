@@ -8,10 +8,10 @@ type HomePageProps = {
 
 export default async function HomePage({ searchParams }: HomePageProps) {
     const params = await searchParams;
-    const { initialView, initialPrompt } = await resolveAudience(params);
+    const { initialView } = await resolveAudience(params);
 
     return (
-        <SiteShell initialView={initialView} initialPrompt={initialPrompt}>
+        <SiteShell initialView={initialView}>
             <HomeSections />
         </SiteShell>
     );

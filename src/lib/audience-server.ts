@@ -8,7 +8,6 @@ import {
 
 export interface AudienceResolution {
     initialView: AudienceView;
-    initialPrompt: boolean;
 }
 
 export async function resolveAudience(
@@ -21,6 +20,5 @@ export async function resolveAudience(
 
     return {
         initialView: urlView ?? savedView ?? DEFAULT_AUDIENCE_VIEW,
-        initialPrompt: urlView === null && savedView === null,
     };
 }

@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "brand": "Ayoub Belyamane",
+  "updatedAt": "2026-11-30",
+  "assets": [
+    {
+      "id": "ayoub-belyamane",
+      "path": "public/ayoub-belyamane.webp",
+      "type": "image",
+      "format": "webp",
+      "tags": [
+        "brand",
+        "photo"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 900,
+        "height": 1350
+      },
+      "fileSize": 59738
+    },
+    {
+      "id": "mark",
+      "path": "public/brand/mark.svg",
+      "type": "logo",
+      "format": "svg",
+      "tags": [
+        "brand",
+        "logo",
+        "mark"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 398
+    },
+    {
+      "id": "og-image",
+      "path": "public/brand/og-image.jpg",
+      "type": "social",
+      "format": "jpeg",
+      "tags": [
+        "brand",
+        "social",
+        "open-graph"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 1200,
+        "height": 630
+      },
+      "fileSize": 88826
+    },
+    {
+      "id": "gear9-logo",
+      "path": "public/companies/gear9-logo.webp",
+      "type": "logo",
+      "format": "webp",
+      "tags": [
+        "company",
+        "logo"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 304,
+        "height": 215
+      },
+      "fileSize": 3496
+    },
+    {
+      "id": "nextwi-logo",
+      "path": "public/companies/nextwi-logo.webp",
+      "type": "logo",
+      "format": "webp",
+      "tags": [
+        "company",
+        "logo"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 480,
+        "height": 129
+      },
+      "fileSize": 9750
+    },
+    {
+      "id": "novec-logo",
+      "path": "public/companies/novec-logo.webp",
+      "type": "logo",
+      "format": "webp",
+      "tags": [
+        "company",
+        "logo"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 144,
+        "height": 45
+      },
+      "fileSize": 2050
+    },
+    {
+      "id": "ayoub-belyamane-cv",
+      "path": "public/documents/ayoub-belyamane-cv.pdf",
+      "type": "document",
+      "format": "pdf",
+      "tags": [
+        "document",
+        "cv"
+      ],
+      "status": "approved",
+      "fileSize": 37699
+    },
+    {
+      "id": "flame-atlas-certificate",
+      "path": "public/projects/flame-atlas-certificate.webp",
+      "type": "image",
+      "format": "webp",
+      "tags": [
+        "project",
+        "certificate"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 1056,
+        "height": 816
+      },
+      "fileSize": 66882
+    },
+    {
+      "id": "flame-atlas-cover",
+      "path": "public/projects/flame-atlas-cover.png",
+      "type": "image",
+      "format": "png",
+      "tags": [
+        "project",
+        "certificate"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "fileSize": 825182
+    },
+    {
+      "id": "omniwatch-award",
+      "path": "public/projects/omniwatch-award.webp",
+      "type": "image",
+      "format": "webp",
+      "tags": [
+        "project",
+        "certificate"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 1126,
+        "height": 2000
+      },
+      "fileSize": 263250
+    },
+    {
+      "id": "paymatch-ai-certificate-preview",
+      "path": "public/projects/paymatch-ai-certificate-preview.webp",
+      "type": "image",
+      "format": "webp",
+      "tags": [
+        "project",
+        "certificate"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 1638,
+        "height": 1158
+      },
+      "fileSize": 105140
+    },
+    {
+      "id": "paymatch-ai-certificate",
+      "path": "public/projects/paymatch-ai-certificate.pdf",
+      "type": "document",
+      "format": "pdf",
+      "tags": [
+        "project",
+        "certificate",
+        "pdf"
+      ],
+      "status": "approved",
+      "fileSize": 412642
+    },
+    {
+      "id": "aws",
+      "path": "public/skills/aws.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 12,
+        "height": 12
+      },
+      "fileSize": 2953
+    },
+    {
+      "id": "bash",
+      "path": "public/skills/bash.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 2047
+    },
+    {
+      "id": "docker",
+      "path": "public/skills/docker.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 3022
+    },
+    {
+      "id": "electron",
+      "path": "public/skills/electron.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 2345
+    },
+    {
+      "id": "fastapi",
+      "path": "public/skills/fastapi.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "fileSize": 688
+    },
+    {
+      "id": "git",
+      "path": "public/skills/git.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 643
+    },
+    {
+      "id": "github-actions",
+      "path": "public/skills/github-actions.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 1742
+    },
+    {
+      "id": "java",
+      "path": "public/skills/java.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 1304
+    },
+    {
+      "id": "javascript",
+      "path": "public/skills/javascript.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 2305
+    },
+    {
+      "id": "junit",
+      "path": "public/skills/junit.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 1099
+    },
+    {
+      "id": "jwt",
+      "path": "public/skills/jwt.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 640
+    },
+    {
+      "id": "langchain",
+      "path": "public/skills/langchain.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 2960
+    },
+    {
+      "id": "langgraph",
+      "path": "public/skills/langgraph.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 217
+    },
+    {
+      "id": "linux",
+      "path": "public/skills/linux.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 10,
+        "height": 12
+      },
+      "fileSize": 11277
+    },
+    {
+      "id": "llama-cpp",
+      "path": "public/skills/llama-cpp.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 12,
+        "height": 12
+      },
+      "fileSize": 704
+    },
+    {
+      "id": "mockito",
+      "path": "public/skills/mockito.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 12,
+        "height": 12
+      },
+      "fileSize": 271
+    },
+    {
+      "id": "mongodb",
+      "path": "public/skills/mongodb.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 542
+    },
+    {
+      "id": "mysql",
+      "path": "public/skills/mysql.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 2550
+    },
+    {
+      "id": "nextjs",
+      "path": "public/skills/nextjs.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 337
+    },
+    {
+      "id": "ollama",
+      "path": "public/skills/ollama.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 133,
+        "height": 185
+      },
+      "fileSize": 17051
+    },
+    {
+      "id": "postgresql",
+      "path": "public/skills/postgresql.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 3021
+    },
+    {
+      "id": "postman",
+      "path": "public/skills/postman.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 4720
+    },
+    {
+      "id": "python",
+      "path": "public/skills/python.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 1609
+    },
+    {
+      "id": "react",
+      "path": "public/skills/react.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 1327
+    },
+    {
+      "id": "redis",
+      "path": "public/skills/redis.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 753
+    },
+    {
+      "id": "scikit-learn",
+      "path": "public/skills/scikit-learn.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 4955
+    },
+    {
+      "id": "spring-boot",
+      "path": "public/skills/spring-boot.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 721
+    },
+    {
+      "id": "spring-cloud",
+      "path": "public/skills/spring-cloud.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 12,
+        "height": 12
+      },
+      "fileSize": 512
+    },
+    {
+      "id": "streamlit",
+      "path": "public/skills/streamlit.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 376
+    },
+    {
+      "id": "supabase",
+      "path": "public/skills/supabase.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 318
+    },
+    {
+      "id": "tailwindcss",
+      "path": "public/skills/tailwindcss.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "fileSize": 676
+    },
+    {
+      "id": "typescript",
+      "path": "public/skills/typescript.svg",
+      "type": "icon",
+      "format": "svg",
+      "tags": [
+        "skill",
+        "icon"
+      ],
+      "status": "approved",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "fileSize": 1309
+    }
+  ]
+}

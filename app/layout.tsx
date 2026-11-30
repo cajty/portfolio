@@ -1,13 +1,27 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import { Providers } from './providers';
+import { BRAND_COLORS, SITE_NAME, SITE_URL } from '@/lib/brand';
+import { DEFAULT_LANGUAGE, LANGUAGE_COOKIE, LANGUAGE_STORAGE_KEY, parseLanguage } from '@/i18n/config';
 import './globals.css';
 
-const SITE_URL = 'https://belyamaneayoub.vercel.app';
-const TITLE = 'Ayoub Belyamane — Full-Stack & Applied AI Engineer';
+const atkinsonHyperlegible = localFont({
+  src: [
+    { path: './fonts/atkinson-hyperlegible-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/atkinson-hyperlegible-700.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-atkinson',
+  display: 'swap',
+  fallback: ['Verdana', 'Tahoma', 'Arial', 'sans-serif'],
+});
+
+const TITLE = `${SITE_NAME} — Full-stack and applied AI engineer`;
 const DESCRIPTION =
-  'Ayoub Belyamane is a Full-Stack & Applied AI Engineer in Rabat, Morocco, building FastAPI and Spring Boot microservices, React/Next.js applications, and LLM-powered workflows.';
+  'Ayoub Belyamane is a full-stack and applied AI engineer in Rabat, Morocco. The portfolio covers FastAPI and Spring Boot microservices, React and Next.js apps, and large language model (LLM) workflows.';
+const OG_IMAGE = '/brand/og-image.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,21 +34,17 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: '/genetic-engineering-svgrepo-com.svg',
-  },
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'Ayoub Belyamane',
+    siteName: SITE_NAME,
     title: TITLE,
     description:
-      'Scalable microservices and LLM-powered workflows with Spring Boot, FastAPI, and React/Next.js.',
+      'See FastAPI and Spring Boot microservices, React and Next.js apps, and large language model (LLM) workflows.',
     locale: 'en_US',
-    alternateLocale: ['fr_FR'],
     images: [
       {
-        url: '/og-image.jpg',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: TITLE,
@@ -45,22 +55,22 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description:
-      'Scalable microservices and LLM-powered workflows with Spring Boot, FastAPI, and React/Next.js.',
-    images: ['/og-image.jpg'],
+      'See FastAPI and Spring Boot microservices, React and Next.js apps, and large language model (LLM) workflows.',
+    images: [OG_IMAGE],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2563eb',
+  themeColor: BRAND_COLORS.primary600,
 };
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Ayoub Belyamane',
-  jobTitle: 'Full-Stack & Applied AI Engineer',
+  name: SITE_NAME,
+  jobTitle: 'Full-stack and applied AI engineer',
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og-image.jpg`,
+  image: `${SITE_URL}${OG_IMAGE}`,
   email: 'mailto:Belyamaneayoub1@gmail.com',
   address: {
     '@type': 'PostalAddress',
@@ -73,7 +83,7 @@ const personSchema = {
   ],
   alumniOf: {
     '@type': 'CollegeOrUniversity',
-    name: 'YouCode (UM6P)',
+    name: 'YouCode, Mohammed VI Polytechnic University',
   },
   knowsAbout: [
     'FastAPI',
@@ -83,24 +93,38 @@ const personSchema = {
     'LangChain',
     'LangGraph',
     'PostgreSQL',
-    'AWS',
+    'Amazon Web Services (AWS)',
   ],
 };
 
-const themeScript = `try{if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark')}}catch(e){}`;
+const themeScript = `try{var t=window.localStorage.getItem('portfolio-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark')}}catch(e){}`;
+const languageScript = `try{var c=document.cookie.match(/(?:^|; )${LANGUAGE_COOKIE}=(en|fr)/);if(!c){var l=window.localStorage.getItem('${LANGUAGE_STORAGE_KEY}');if(l==='en'||l==='fr'){document.documentElement.lang=l}}}catch(e){}`;
+const readerScript = `try{var r=document.documentElement;var s=JSON.parse(window.localStorage.getItem('portfolio-reader-options')||'{}');if(s.scale==='large'||s.scale==='x-large'){r.dataset.fontScale=s.scale}if(s.tint==='yellow'||s.tint==='blue'){r.dataset.tint=s.tint}if(s.font==='plain'){r.dataset.readerFont='plain'}}catch(e){}`;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const cookieStore = await cookies();
+  const savedLanguage = parseLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value);
+  const initialLanguage = savedLanguage ?? DEFAULT_LANGUAGE;
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang={initialLanguage}
+      className={atkinsonHyperlegible.variable}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
+        <script dangerouslySetInnerHTML={{ __html: readerScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
       <body>
-        <Providers>{children}</Providers>
+        <Providers initialLanguage={initialLanguage} useStoredLanguage={!savedLanguage}>
+          {children}
+        </Providers>
         <Analytics />
       </body>
     </html>

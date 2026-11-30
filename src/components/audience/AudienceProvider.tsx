@@ -6,7 +6,6 @@ import {
     useContext,
     useEffect,
     useMemo,
-    useRef,
     useState,
 } from 'react';
 import type { ReactNode } from 'react';
@@ -21,7 +20,6 @@ import {
 interface AudienceContextValue {
     view: AudienceView;
     chooserOpen: boolean;
-    isFirstVisit: boolean;
     openChooser: () => void;
     closeChooser: () => void;
     chooseView: (next: AudienceView) => void;
@@ -29,7 +27,6 @@ interface AudienceContextValue {
 
 interface AudienceProviderProps {
     initialView: AudienceView;
-    initialPrompt: boolean;
     children: ReactNode;
 }
 
@@ -100,34 +97,24 @@ function scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
-export function AudienceProvider({
-    initialView,
-    initialPrompt,
-    children,
-}: AudienceProviderProps) {
+export function AudienceProvider({ initialView, children }: AudienceProviderProps) {
     const [view, setView] = useState<AudienceView>(initialView);
     const [chooserOpen, setChooserOpen] = useState(false);
-    const [isFirstVisit, setIsFirstVisit] = useState(initialPrompt);
-    const initialized = useRef(false);
 
+    // Recover a saved preference when the server could not read the cookie.
+    // The chooser never opens on its own: visitors can switch views from the
+    // header whenever they choose.
     useEffect(() => {
-        if (initialized.current) return;
-        initialized.current = true;
+        if (readUrlView() || readCookieView()) {
+            return;
+        }
 
-        if (!initialPrompt) return;
-
-        // Cookies were unavailable server-side but localStorage may still
-        // hold a choice (e.g. cookies blocked). Adopt it and skip the modal.
         const stored = readStoredView();
         if (stored) {
             setView(stored);
             writeCookieView(stored);
-            setIsFirstVisit(false);
-            return;
         }
-
-        setChooserOpen(true);
-    }, [initialPrompt]);
+    }, []);
 
     useEffect(() => {
         const handlePopState = () => {
@@ -149,7 +136,6 @@ export function AudienceProvider({
             writeCookieView(next);
             updateUrl(next);
             setChooserOpen(false);
-            setIsFirstVisit(false);
 
             if (changed) {
                 scrollToTop();
@@ -170,12 +156,11 @@ export function AudienceProvider({
         () => ({
             view,
             chooserOpen,
-            isFirstVisit,
             openChooser,
             closeChooser,
             chooseView,
         }),
-        [view, chooserOpen, isFirstVisit, openChooser, closeChooser, chooseView]
+        [view, chooserOpen, openChooser, closeChooser, chooseView]
     );
 
     return <AudienceContext.Provider value={value}>{children}</AudienceContext.Provider>;

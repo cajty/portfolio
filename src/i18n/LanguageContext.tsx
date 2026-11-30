@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import type { ReactNode } from 'react';
 import { translations } from './translations';
 import type { Copy, Language } from './translations';
+import { LANGUAGE_COOKIE, LANGUAGE_STORAGE_KEY } from './config';
 
 interface LanguageContextValue {
     language: Language;
@@ -11,25 +12,52 @@ interface LanguageContextValue {
     copy: Copy;
 }
 
-const LanguageContext = createContext<LanguageContextValue | null>(null);
-const STORAGE_KEY = 'portfolio-language';
+interface LanguageProviderProps {
+    children: ReactNode;
+    initialLanguage: Language;
+    useStoredLanguage: boolean;
+}
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-    // Start with English so the server and first client render match; the
-    // persisted choice is applied right after hydration.
-    const [language, setLanguage] = useState<Language>('en');
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+function persistLanguage(language: Language) {
+    try {
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+        // localStorage can be unavailable in private mode; the cookie still works.
+    }
+
+    try {
+        document.cookie = `${LANGUAGE_COOKIE}=${language}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+    } catch {
+        // Ignore cookie failures; language still works for this session.
+    }
+}
+
+export function LanguageProvider({
+    children,
+    initialLanguage,
+    useStoredLanguage,
+}: LanguageProviderProps) {
+    const [language, setLanguage] = useState<Language>(initialLanguage);
     const isFirstRun = useRef(true);
 
+    // Migration for visitors who chose a language before the cookie existed.
     useEffect(() => {
+        if (!useStoredLanguage) {
+            return;
+        }
+
         try {
-            const saved = window.localStorage.getItem(STORAGE_KEY);
+            const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
             if (saved === 'en' || saved === 'fr') {
                 setLanguage(saved);
             }
         } catch {
-            // localStorage can be unavailable in private mode; fall back to English.
+            // localStorage can be unavailable in private mode; fall back to the server value.
         }
-    }, []);
+    }, [useStoredLanguage]);
 
     useEffect(() => {
         document.documentElement.lang = language;
@@ -39,11 +67,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             return;
         }
 
-        try {
-            window.localStorage.setItem(STORAGE_KEY, language);
-        } catch {
-            // Ignore storage failures; language still works for this session.
-        }
+        persistLanguage(language);
     }, [language]);
 
     const value = useMemo(

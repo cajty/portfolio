@@ -1,35 +1,52 @@
-import { useEffect, useState } from 'react';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const THEME_STORAGE_KEY = 'portfolio-theme';
 
 export function useDarkMode() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+  const hasUserChoice = useRef(false);
 
   useEffect(() => {
-    const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setIsDark(isDarkMode);
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    let stored: string | null = null;
 
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    try {
+      stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      // Storage can be unavailable in private mode; fall back to the system.
     }
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = (e: MediaQueryListEvent) => {
-      setIsDark(e.matches);
-      if (e.matches) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+    if (stored === 'dark' || stored === 'light') {
+      hasUserChoice.current = true;
+    }
+
+    const next = stored === 'dark' || (stored !== 'light' && media.matches);
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+
+    const handler = (event: MediaQueryListEvent) => {
+      if (hasUserChoice.current) return;
+      setIsDark(event.matches);
+      document.documentElement.classList.toggle('dark', event.matches);
     };
 
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
+    media.addEventListener('change', handler);
+    return () => media.removeEventListener('change', handler);
   }, []);
 
   const toggle = () => {
-    setIsDark(!isDark);
-    document.documentElement.classList.toggle('dark');
+    const next = !isDark;
+    setIsDark(next);
+    hasUserChoice.current = true;
+    document.documentElement.classList.toggle('dark', next);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');
+    } catch {
+      // Storage can be unavailable in private mode; the toggle still works for this session.
+    }
   };
 
   return { isDark, toggle };

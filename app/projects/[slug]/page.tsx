@@ -29,14 +29,14 @@ export async function generateMetadata({ params }: Pick<ProjectPageProps, 'param
         : undefined;
 
     return {
-        title: `${project.name} — Case Study | Ayoub Belyamane`,
+        title: `${project.name} — Case study | Ayoub Belyamane`,
         description,
         alternates: {
             canonical: `/projects/${project.slug}`,
         },
         openGraph: {
             type: 'article',
-            title: `${project.name} — Case Study`,
+            title: `${project.name} — Case study`,
             description,
             url: `/projects/${project.slug}`,
             ...(ogImage ? { images: [ogImage] } : {}),
@@ -55,7 +55,7 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
     const { initialView } = await resolveAudience(query);
 
     return (
-        <SiteShell initialView={initialView} initialPrompt={false}>
+        <SiteShell initialView={initialView}>
             <ProjectDetail slug={slug} />
         </SiteShell>
     );

@@ -6,17 +6,17 @@ import { AudienceProvider, useAudience } from './audience/AudienceProvider';
 import { AudienceDialog } from './audience/AudienceDialog';
 import { Navbar } from './layout/Navbar';
 import { Footer } from './layout/Footer';
+import { ReaderDialog } from './reader/ReaderDialog';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface SiteShellProps {
     initialView: AudienceView;
-    initialPrompt: boolean;
     children: ReactNode;
 }
 
-export function SiteShell({ initialView, initialPrompt, children }: SiteShellProps) {
+export function SiteShell({ initialView, children }: SiteShellProps) {
     return (
-        <AudienceProvider initialView={initialView} initialPrompt={initialPrompt}>
+        <AudienceProvider initialView={initialView}>
             <SiteShellContent>{children}</SiteShellContent>
             <AudienceDialog />
         </AudienceProvider>
@@ -37,10 +37,11 @@ function SiteShellContent({ children }: { children: ReactNode }) {
                 {copy.a11y.skipToContent}
             </a>
             <Navbar />
-            <main id="main" tabIndex={-1} className="pt-16 focus:outline-none">
+            <main id="main" tabIndex={-1} className="focus:outline-none">
                 {children}
             </main>
             <Footer />
+            <ReaderDialog />
             <div className="sr-only" role="status" aria-live="polite">
                 {copy.audience.announcements[view]}
             </div>
